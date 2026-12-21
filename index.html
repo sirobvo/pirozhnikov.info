@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFEBFF">
+<meta name="apple-mobile-web-app-title" content="Piro Consulting">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="assets/logo-400.png">
+<title>Piro Consulting · Boris Pirozhnikov · Strategy, AI, fintech and travel</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<meta name="description" content="Boris Pirozhnikov finds the real problem in a business and fixes it with his team of senior experts. AI agents, fintech, travel tech and growth. 15+ years as COO, CEO and co-founder.">
+<meta property="og:title" content="Piro Consulting — AI, Fintech & Travel Tech">
+<meta property="og:description" content="AI chatbots & automation, fintech, travel tech and startup growth for small and mid-sized companies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pirozhnikov.info/">
+<meta property="og:image" content="https://pirozhnikov.info/assets/logo-400.png">
+<link rel="canonical" href="https://pirozhnikov.info/">
+<link rel="alternate" hreflang="en" href="https://pirozhnikov.info/?lang=en">
+<link rel="alternate" hreflang="ru" href="https://pirozhnikov.info/?lang=ru">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#EFEBFF; --surface:#FFFFFF; --ink:#16122E; --muted:#5D5878;
+  --violet:#6C5CE7; --violet-d:#4B3BC9; --lav:#AEA3FF; --lav-l:#E9E5FF;
+  --mint:#B8F2D8; --mint-d:#1E9E6A; --line:#E3DEF7;
+  --r:22px; --shadow:0 10px 40px -18px rgba(60,40,160,.35);
+  --display:"Unbounded Variable","Unbounded",system-ui,sans-serif;
+  --body:"Manrope Variable","Manrope",system-ui,sans-serif;
+  --hand:"Caveat",cursive;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:44px 0}
+h1,h2,h3{font-family:var(--display);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:16px}
+.eyebrow::before{content:"//";width:auto;height:auto;background:none;color:var(--lav);letter-spacing:0}
+.lead{font-size:19px;color:var(--muted);max-width:640px}
+.hand{font-family:var(--hand);font-weight:600;color:var(--violet);font-size:1.25em;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;font-family:inherit;font-size:16px}
+.btn-primary{background:var(--violet);color:#fff;box-shadow:0 10px 24px -10px var(--violet)}
+.btn-primary:hover{background:var(--violet-d);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(239,235,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px}
+.brand img{width:38px;height:38px}
+.brand small{display:block;font-family:var(--body);font-weight:600;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;background:var(--lav-l);border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;font:700 13px var(--body);padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.lang button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{padding:32px 0 40px;position:relative;overflow:hidden}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1}
+.hero .b1{width:520px;height:520px;background:var(--lav);right:-120px;top:-80px}
+.hero .b2{width:340px;height:340px;background:var(--mint);right:220px;bottom:-140px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--violet)}
+.hero .lead{margin-bottom:58px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+a.chip{text-decoration:none;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+a.chip:hover,a.chip:focus-visible{border-color:var(--violet);background:var(--lav-l);transform:translateY(-2px)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 4px var(--lav)}}
+.portrait{position:relative;isolation:isolate;justify-self:center;width:min(420px,100%)}
+.portrait .frame{aspect-ratio:4/5;border-radius:44% 56% 48% 52%/52% 44% 56% 48%;overflow:hidden;background:linear-gradient(150deg,var(--lav),var(--violet));box-shadow:var(--shadow);position:relative}
+.portrait .pimg{display:none;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 30px rgba(60,40,160,.18))}
+.portrait.has-photo .pimg{display:block}
+.portrait.has-photo .frame,.portrait.has-photo .ring{display:none}
+.portrait .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:110px;color:#fff;font-weight:600}
+.portrait .ring{position:absolute;inset:-14px;border:2px solid var(--lav);border-radius:56% 44% 52% 48%/44% 56% 48% 52%;pointer-events:none}
+.float{position:absolute;z-index:3;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;animation:bob 6s ease-in-out infinite}
+.float b{font-family:var(--display);font-size:20px;color:var(--violet);display:block;line-height:1}
+.float.f1{left:-36px;bottom:70px}
+.float.f2{right:-28px;top:40px;animation-delay:-3s}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--violet);animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* stats */
+.stats{padding:0 0 16px}
+.stat-row{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;border-radius:var(--r);overflow:hidden}
+.stat{padding:30px 28px;border-right:1px solid rgba(255,255,255,.1)}
+.stat:last-child{border:0}
+.stat b{font-family:var(--display);font-size:clamp(28px,3vw,40px);display:block;color:var(--lav);font-weight:600}
+.stat span{font-size:14px;color:#C9C4E6}
+.stat:nth-child(even) b{color:var(--mint)}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+.card.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--lav)}
+.card:not(.svc){cursor:default}
+.card p{color:var(--muted)}
+.ico{width:54px;height:54px;border-radius:16px;background:var(--lav-l);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head .lead{max-width:520px}
+
+/* services */
+.svc{padding:28px}
+.svc ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.svc li{padding-left:26px;position:relative;color:var(--ink);font-size:15.5px}
+.svc li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:8px;border-left:2.5px solid var(--violet);border-bottom:2.5px solid var(--violet);transform:rotate(-45deg)}
+.svc.feature{background:linear-gradient(155deg,#1D1640,#2C1F6B);color:#fff;border:0}
+.svc.feature p{color:#CFC8F5}.svc.feature li{color:#fff}
+.svc.feature li::before{border-color:var(--mint)}
+.svc.feature .ico{background:rgba(255,255,255,.12)!important}
+.badge{position:absolute;top:24px;right:24px;background:var(--mint);color:#0D5B3B;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+
+/* ai band */
+.ai-band{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:32px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.ai-band .lead{color:#C9C4E6}
+.ai-band h2{color:#fff}
+.ai-list{list-style:none;display:grid;gap:12px;margin:26px 0 30px}
+.ai-list li{display:flex;gap:12px;align-items:flex-start}
+.ai-list li span{flex:0 0 28px;height:28px;border-radius:9px;background:rgba(184,242,216,.15);display:flex;align-items:center;justify-content:center;font-size:15px}
+
+/* formats */
+.fmt .num{font-family:var(--display);font-size:15px;color:var(--violet);font-weight:600;margin-bottom:14px;display:block}
+
+/* approach */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:#fff;border-radius:var(--r);padding:28px;border:1px solid var(--line);position:relative;overflow:hidden}
+.step::after{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;right:18px;top:6px;font-family:var(--display);font-size:64px;color:var(--lav-l);font-weight:600;z-index:0}
+.step>*{position:relative;z-index:1}
+.step h3{font-size:18px}
+.step p{color:var(--muted);font-size:15.5px}
+
+/* stories */
+.story{display:flex;flex-direction:column}
+.story .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--lav-l);color:var(--violet-d);margin-bottom:16px}
+.story .result{margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);font-weight:700;color:var(--ink);font-size:15px}
+.story .result b{color:var(--mint-d)}
+
+/* about */
+.about-grid{display:block;max-width:860px}
+.timeline{list-style:none;border-left:2px solid var(--line);margin-left:8px}
+.timeline li{padding:0 0 26px 28px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--lav)}
+.timeline li.now::before{background:var(--violet);border-color:var(--violet);box-shadow:0 0 0 5px var(--lav-l)}
+.timeline .yr{font-size:13px;font-weight:700;color:var(--violet)}
+.timeline b{display:block;font-size:17px}
+.timeline span{color:var(--muted);font-size:15px}
+.countries{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--violet),#3B2BB5);color:#fff;border-radius:32px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact h2{color:#fff}.contact .lead{color:#E2DDFF}
+.clinks{display:grid;gap:10px;margin-top:18px}
+.clinks a{display:flex;align-items:center;gap:14px;text-decoration:none;background:rgba(255,255,255,.1);padding:12px 18px;border-radius:16px;font-weight:600;transition:background .2s}
+.clinks a:hover{background:rgba(255,255,255,.2)}
+.clinks a span{font-size:22px}
+form{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:18px}
+form label{font-size:13px;font-weight:700;color:var(--muted)}
+form input,form textarea,form select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--bg);margin-top:6px;display:block}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--violet)}
+form .fnote{font-size:12.5px;color:var(--muted)}
+
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+footer .flinks{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--muted)}footer a:hover{color:var(--violet)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spk{display:none}.reveal{opacity:1;transform:none}}
+
+/* ---- old-style touches: handwriting, doodles, waves, mint ---- */
+.script-name{font-family:var(--hand);font-weight:600;font-size:clamp(40px,5vw,58px);line-height:1;color:var(--ink);margin-bottom:10px;display:block}
+.squig{position:relative;white-space:nowrap}
+.squig svg{position:absolute;left:-4%;bottom:-.18em;width:108%;height:.38em;overflow:visible}
+.squig path{stroke:var(--mint-d);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cta-wrap{position:relative;display:inline-block}
+.doodle-arrow{position:absolute;left:58%;top:-58px;width:56px;height:60px;color:var(--lav);pointer-events:none}
+.note{font-family:var(--hand);font-weight:600;font-size:24px;color:var(--violet);display:inline-flex;align-items:center;gap:6px;transform:rotate(-4deg)}
+.note svg{width:44px;height:30px}
+.svc.feature .note{color:var(--mint);position:absolute;right:26px;top:58px}
+.portrait .glow{position:absolute;inset:8% -6% -8% 6%;background:var(--mint);border-radius:50%;filter:blur(36px);opacity:.75;z-index:-1}
+.band-white{background:#fff}
+.band-white + .wave-after,.wave-before{margin-bottom:-1px}
+.sparkle{display:inline-block;color:var(--mint-d);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.svc.agents{grid-column:1/-1;background:linear-gradient(135deg,#0F2E24,#1D1640 70%);color:#fff;border:0}
+.svc.agents>p{color:#CFE9DE;max-width:720px}
+.agent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.agent{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
+.agent .ai{font-size:24px;display:block;margin-bottom:8px}
+.agent b{display:block;font-size:16px;margin-bottom:6px}
+.agent span{font-size:14px;color:#C9DCD4;line-height:1.45;display:block}
+.agents .note{color:var(--mint);position:absolute;right:26px;top:58px}
+@media (max-width:980px){.agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.agent-grid{grid-template-columns:1fr}.agents .note{position:static;display:flex;margin:-4px 0 10px}}
+.ai-band>*:not(.spk-layer),.contact>*:not(.spk-layer),.stat-row>*:not(.spk-layer){position:relative;z-index:1}
+/* team */
+.team-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.team-facts{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.team-facts b{font-family:var(--display);font-size:34px;color:var(--violet);display:block;line-height:1;font-weight:600}
+.team-facts span{font-size:14px;color:var(--muted)}
+.team-hint{margin-top:18px}
+@media (hover:none){.team-hint .hv{display:none}}
+.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.orbit .core{position:absolute;inset:34%;border-radius:50%;background:linear-gradient(150deg,var(--violet),#3B2BB5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;box-shadow:var(--shadow);z-index:2}
+.orbit .core b{font-family:var(--display);font-size:18px;line-height:1.1}
+.orbit .core{border:0;cursor:pointer;font:inherit;padding:0;z-index:4;transition:box-shadow .2s}
+.orbit .core:hover,.orbit .core.on,.orbit .core:focus-visible{box-shadow:0 0 0 6px var(--lav-l),var(--shadow);z-index:7}
+.orbit .core span:not(.tip){font-size:12px;opacity:.85}
+.core-memo{width:58%;height:auto;margin:-26% 0 2px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:bob 5s ease-in-out infinite}
+.orbit .ctip{bottom:auto;top:calc(66% + 14px);z-index:8}
+.ctip::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff}
+.core:hover+.ctip,.core.on+.ctip,.core:focus-visible+.ctip{opacity:1;transform:translate(-50%,0) scale(1)}
+.orbit .ringline{position:absolute;inset:8%;border:2px dashed var(--lav);border-radius:50%;animation:spin 60s linear infinite}
+.orbit .ringline.r2{inset:20%;border-color:var(--mint);animation-direction:reverse;animation-duration:45s}
+.orbit .pl{position:absolute;width:78px;height:78px;margin:-39px;padding:0;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:var(--shadow);animation:bob 5s ease-in-out infinite;z-index:3;cursor:pointer;font:inherit}
+.orbit .pl img{width:100%;height:100%;border-radius:50%;display:block}
+.orbit .pl:hover,.orbit .pl:focus-visible,.orbit .pl.on{z-index:6;border-color:var(--lav)}
+.orbit .pl:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,6px) scale(.92);background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px -10px rgba(40,20,120,.35);border:1px solid var(--line);width:260px;text-align:left;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;line-height:1.3}
+.tip b{display:block;font-size:16px}
+.tip .role{display:block;font-style:normal;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin-top:2px}
+.tip span{display:block;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.pl.l .tip{left:-4px;transform:translate(0,6px) scale(.92)}.pl.l .tip::after{left:34px}
+.pl.r .tip{left:auto;right:-4px;transform:translate(0,6px) scale(.92)}.pl.r .tip::after{left:auto;right:27px}
+.pl:hover .tip,.pl:focus-visible .tip,.pl.on .tip{opacity:1;transform:translate(-50%,0) scale(1)}
+.pl.l:hover .tip,.pl.l:focus-visible .tip,.pl.l.on .tip,.pl.r:hover .tip,.pl.r:focus-visible .tip,.pl.r.on .tip{transform:none}
+.expert:last-child:nth-child(odd){grid-column:1/-1}
+.expert-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.expert{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.expert .eav{flex:0 0 52px;width:52px;height:52px;border-radius:50%;box-shadow:0 4px 12px -4px rgba(60,40,160,.35)}
+.expert .ei{flex:0 0 42px;height:42px;border-radius:13px;background:var(--lav-l);display:flex;align-items:center;justify-content:center;font-size:21px}
+.expert b{display:block;font-size:15.5px}
+.expert span{font-size:14px;color:var(--muted);line-height:1.45;display:block}
+@media (max-width:980px){.team-band{grid-template-columns:1fr}.orbit{max-width:380px;order:2}}
+@media (max-width:760px){.expert-list{grid-template-columns:1fr}.orbit .pl{width:60px;height:60px;margin:-30px}.tip{width:190px}.pl.l .tip::after{left:26px}.pl.r .tip::after{right:22px}.orbit .core b{font-size:18px}}
+
+/* living sparkles */
+.spk-host{position:relative}
+.spk-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.spk{position:absolute;color:var(--lav);opacity:0;animation:twinkle var(--d,5s) ease-in-out var(--dl,0s) infinite;font-size:var(--sz,12px);line-height:1}
+.spk.m{color:var(--mint)}
+@keyframes twinkle{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}35%{opacity:.9}65%{opacity:.7}100%{opacity:0;transform:translate(var(--dx,10px),var(--dy,-24px)) scale(1) rotate(90deg)}}
+.dark-host .spk{color:rgba(255,255,255,.75)}.dark-host .spk.m{color:var(--mint)}
+.to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .3s;z-index:40}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.sent{display:none;text-align:center;padding:10px 4px}
+.memo{display:block;object-fit:contain}
+.memo-about{width:110px;height:110px;float:right;margin:-10px 0 10px 16px}
+.ct-note{display:flex;align-items:center;gap:8px;margin-top:12px}.ct-note .note{margin-top:0!important}.contact .eyebrow::before{color:var(--mint)}.contact h2{margin-bottom:10px}.contact>div:first-child{display:flex;flex-direction:column;justify-content:center}
+.memo-ct{width:72px;height:72px;flex:0 0 auto}
+@media (max-width:760px){.memo-ct{width:72px;height:72px}.memo-about{width:84px;height:84px}}
+.sent .big{font-size:44px;display:block;margin-bottom:6px}
+.sent h3{margin-bottom:8px}
+.sent p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.sent .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-sm{padding:11px 18px;font-size:14px}
+.fields{display:grid;gap:16px}form.done .fields{display:none}form.done .sent{display:block}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.sent .ok{display:none}form.ok .sent .ok{display:block}form.ok .sent .mt,form.ok .sent .mt+p{display:none}button[disabled]{opacity:.6;cursor:wait}
+/* use-cases modal */
+.svc{cursor:pointer}
+.uc-btn{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--violet);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font-family:inherit}
+.svc.feature .uc-btn,.svc.agents .uc-btn{color:var(--mint)}
+.uc-btn:hover{text-decoration:underline}
+.ucm{position:fixed;inset:0;z-index:100;display:none}
+.ucm.open{display:block}
+.ucm .bd{position:absolute;inset:0;background:rgba(22,18,46,.55);backdrop-filter:blur(4px);animation:fadein .2s}
+.ucm .sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-radius:28px;padding:30px;box-shadow:0 30px 80px -20px rgba(20,10,80,.5);animation:pop .25s ease}
+@keyframes fadein{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-46%)}}
+.ucm .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.ucm .top h2{font-size:clamp(24px,3vw,32px);margin:0}
+.ucm .x{flex:0 0 44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08);color:var(--ink)}
+.uc-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}
+.uc-tabs::-webkit-scrollbar{display:none}
+.uc-tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;font:600 14px var(--body);cursor:pointer;color:var(--ink)}
+.uc-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.uc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.uc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;animation:fadein .3s}
+.uc .tg{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--lav-l);color:var(--violet-d);margin-bottom:12px}
+.uc h3{font-size:18px;margin-bottom:8px}
+.uc p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.uc ul{list-style:none;display:grid;gap:6px;margin-bottom:16px}
+.uc li{padding-left:24px;position:relative;font-size:14.5px}
+.uc li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2.5px solid var(--mint-d);border-bottom:2.5px solid var(--mint-d);transform:rotate(-45deg)}
+.uc .go{margin-top:auto;align-self:flex-start}
+.uc-foot{margin-top:16px;font-size:13px;color:var(--muted)}
+body.lock{overflow:hidden}
+@media (max-width:760px){.ucm .sheet{left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:88vh;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .3s ease}.uc-grid{grid-template-columns:1fr}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+/* AI potential check */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px}
+.cin{display:grid;gap:26px;align-content:start}
+.qn{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qn span{flex:0 0 28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font:700 14px var(--display);display:flex;align-items:center;justify-content:center}
+.qn b{font-size:16.5px}
+.seg,.pick{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.pick button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 14px;min-height:44px;font:600 14px var(--body);cursor:pointer;color:var(--ink);transition:all .15s}
+.seg button:hover,.pick button:hover{border-color:var(--lav)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick button[aria-pressed=true]{background:var(--lav-l);border-color:var(--violet);color:var(--violet-d)}
+.pick button[aria-pressed=true]::before{content:"✓ ";font-weight:800}
+.sl{margin-top:6px}.sl+.sl{margin-top:16px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.sl label output{color:var(--violet);font:600 16px var(--display);white-space:nowrap}
+.sl input[type=range]{width:100%;accent-color:var(--violet);height:32px}
+.cout{background:var(--ink);color:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cout>*:not(.spk-layer){position:relative;z-index:1}
+.cout .lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C9C4E6;margin-bottom:6px}
+.cout .big{font-family:var(--display);font-size:clamp(36px,4.6vw,52px);color:var(--mint);line-height:1.05;font-weight:600;white-space:nowrap}
+.cout .big small{font-size:.42em;color:#C9C4E6;font-weight:500}
+.cout .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.cout .row2 b{display:block;font-family:var(--display);font-size:clamp(15px,4.4vw,20px);color:#fff;white-space:nowrap}
+.cout .row2 span{font-size:12.5px;color:#C9C4E6;line-height:1.3;display:block}
+.meter{margin-bottom:18px}.mlbl{display:flex;justify-content:space-between;font-size:13px;color:#C9C4E6;margin-bottom:6px}.mlbl b{color:#fff}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--lav),var(--mint));transition:width .5s ease}
+.recs{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.recs .rt{font-size:13px;font-weight:700;color:var(--mint);margin-bottom:8px}
+.recs ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.recs li b{color:#fff}.recs li span{color:#C9C4E6}
+.recs li a{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4)}
+.recs .empty{color:#C9C4E6;font-size:14px;list-style:none;margin-left:-20px}
+.cout .fine{font-size:12px;color:#A9A3CC;margin-top:14px}
+@media (max-width:860px){.calc{grid-template-columns:1fr;padding:20px}.cout{padding:22px}.cout .btn{font-size:15px}}
+
+/* who: soft drifting background */
+.who-bg{position:relative;overflow:hidden;isolation:isolate}
+.who-bg>.wrap{position:relative;z-index:1}
+.who-bg .spk-layer{z-index:0}
+.drift{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1;pointer-events:none}
+.drift.d1{width:380px;height:380px;background:var(--lav);left:-120px;top:10%;animation:drift1 18s ease-in-out infinite alternate}
+.drift.d2{width:300px;height:300px;background:var(--mint);right:-100px;bottom:-60px;animation:drift2 22s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(140px,60px) scale(1.15)}}
+#who .ico{animation:bob 4.5s ease-in-out infinite}
+#who .card:nth-child(2) .ico{animation-delay:-1.1s}#who .card:nth-child(3) .ico{animation-delay:-2.2s}#who .card:nth-child(4) .ico{animation-delay:-3.3s}
+@keyframes drift2{to{transform:translate(-160px,-80px) scale(.9)}}
+@media (max-width:760px){.drift.d1{width:240px;height:240px}.drift.d2{width:200px;height:200px}}
+/* process timeline */
+.tl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;counter-reset:none}
+.tl::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:2px;background:repeating-linear-gradient(90deg,var(--lav) 0 8px,transparent 8px 14px)}
+.tl li{position:relative;padding-right:22px}
+.tl .tn{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font:600 20px var(--display);margin-bottom:18px;box-shadow:0 0 0 6px #fff}
+
+.tl .tm{display:inline-block;font-size:12.5px;font-weight:700;color:var(--violet-d);background:var(--lav-l);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.tl h3{font-size:21px;margin-bottom:6px}
+.tl p{color:var(--muted);font-size:15.5px}
+.hw-note{margin-top:24px;padding:16px 20px;border-left:4px solid var(--mint-d);background:var(--bg);border-radius:0 14px 14px 0;color:var(--ink);max-width:760px}
+@media (max-width:860px){.tl{grid-template-columns:1fr;gap:22px}.tl::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--lav) 0 8px,transparent 8px 14px)}.tl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:0}.tl .tn{margin:0}}
+/* fit */
+#fit h2{margin-bottom:6px}
+#fit .note{display:inline-flex;margin-bottom:18px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.fit>div{border-radius:24px;padding:28px}
+.fy{background:#E9FBF3;border:1.5px solid #B8F2D8}.fn{background:#FFF1F2;border:1.5px solid #FECDD3}
+.fit h3{font-size:19px;margin-bottom:14px}
+.fit ul{list-style:none;display:grid;gap:12px}
+.fit li{padding-left:34px;position:relative;font-size:16px}
+.fy li::before,.fn li::before{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.fy li::before{content:"✓";background:var(--mint-d)}.fn li::before{content:"✕";background:#F43F5E}
+@media (max-width:760px){.fit{grid-template-columns:1fr}.fit>div{padding:22px}}
+/* featured story */
+.feat{background:linear-gradient(140deg,#16122E,#2C1F6B 70%,#1E5F4B);color:#fff;border-radius:28px;padding:32px;margin-bottom:16px;position:relative;overflow:hidden}
+.feat.f2{margin-top:0;background:linear-gradient(140deg,#16122E,#1B3B5C 65%,#6A4BFF)}
+.feat::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.18;filter:blur(20px)}
+.feat .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(184,242,216,.16);color:var(--mint);margin-bottom:14px}
+.feat h3{font-size:clamp(24px,3vw,34px);max-width:760px;margin-bottom:12px}
+.feat p{color:#D6D1F5;max-width:760px;font-size:17px}
+.fr{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px;color:#C9C4E6}
+.fr b{color:var(--mint);font-family:var(--display);font-size:19px;font-weight:600}
+@media (max-width:760px){.feat{padding:26px 22px}}
+/* livelier emoji tiles: each card gets its own colour and tilt */
+.grid>.card:nth-child(4n+1) .ico{background:var(--lav-l);transform:rotate(-6deg)}
+.grid>.card:nth-child(4n+2) .ico{background:var(--lav-l);transform:rotate(5deg)}
+.grid>.card:nth-child(4n+3) .ico{background:var(--lav-l);transform:rotate(-4deg)}
+.grid>.card:nth-child(4n+4) .ico{background:var(--lav-l);transform:rotate(7deg)}
+.card .ico{transition:transform .3s}
+.card:hover .ico{transform:rotate(0) scale(1.08)}
+.white{background:#fff}
+.wave{display:block;width:100%;height:clamp(44px,7vw,110px);color:#fff;margin:-1px 0}
+.wave.wt{margin-bottom:-1px}.wave.wb{margin-top:-1px}
+/* agent console */
+.console{background:#1E1840;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;font-size:14px;overflow:hidden}
+.cbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.live{display:flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#C9C4E6}
+.live b{font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(184,242,216,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(184,242,216,0)}100%{box-shadow:0 0 0 0 rgba(184,242,216,0)}}
+.cdemo{font:500 11px var(--mono);color:#8F88B8;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:2px 8px}
+.ckpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ckpi div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
+.ckpi b{display:block;font:600 20px var(--display);color:var(--mint);white-space:nowrap}
+.ckpi span{font-size:12px;color:#A9A3CC}
+.cfeed{list-style:none;display:grid;gap:8px;height:236px;overflow:hidden;position:relative}
+.cfeed li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:9px 12px;animation:slidein .5s ease}
+.cfeed .ti{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:15px}
+.cfeed .tt{min-width:0}.cfeed .tt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfeed .tt span{font:500 11.5px var(--mono);color:#A9A3CC}
+.cfeed .st{font:600 11.5px var(--mono);padding:4px 8px;border-radius:99px;white-space:nowrap;background:rgba(184,242,216,.14);color:var(--mint)}
+.cfeed .st.wip{background:rgba(255,255,255,.08);color:#C9C4E6}
+.cfeed .st.hum{background:rgba(255,184,41,.15);color:#FFCF70}
+@keyframes slidein{from{opacity:0;transform:translateY(-10px)}}
+@media (max-width:760px){.console{padding:14px}.cfeed{height:270px}.ckpi{gap:6px}.ckpi div{padding:8px}.ckpi b{font-size:16px}.ckpi span{font-size:11px;line-height:1.25;display:block}.cfeed li{grid-template-columns:30px minmax(0,1fr);row-gap:4px;padding:8px 10px}.cfeed .st{grid-column:2;justify-self:start}.cfeed .tt b{white-space:normal}}
+.tl .tm,.uc .tg,.story .tag,.feat .tag,.badge,.cout .lbl,.tip .role{font-family:var(--mono)!important;letter-spacing:.06em}
+.ai-band .btn-primary,.cout .btn-primary{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 24px -10px var(--violet)}
+.memo,.core-memo{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 0 .6px rgba(22,18,46,.55)) drop-shadow(0 8px 12px rgba(40,20,120,.22))!important}
+.memo-about{transform:rotate(8deg)}.memo-ct{transform:rotate(-10deg)}
+.memo{transition:transform .3s}.memo:hover{transform:rotate(0) scale(1.08)}
+/* ---- phones & iPhone ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+header{padding-top:env(safe-area-inset-top)}
+.wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+a,button,select,input,textarea{-webkit-tap-highlight-color:transparent}
+form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C5CE7' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+@media (hover:none){.card.svc:hover{transform:none;box-shadow:none}.btn-primary:hover{transform:none}}
+
+@media (max-width:980px){
+  .hero-grid,.ai-band,.about-grid,.contact{grid-template-columns:1fr}
+  .g4,.g3,.steps{grid-template-columns:repeat(2,1fr)}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat{border-bottom:1px solid rgba(255,255,255,.1)}
+  .portrait{order:-1;width:min(340px,80%)}
+  .float.f1{left:-10px}.float.f2{right:-10px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  section{padding:32px 0}
+  .nav{height:64px}
+  .brand small{display:none}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:4px;padding:12px max(20px,env(safe-area-inset-left)) 20px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -20px rgba(40,20,120,.25)}
+  .links a{padding:14px 6px;font-size:17px;color:var(--ink)}
+  .links a.btn{justify-content:center;margin-top:8px;padding:15px!important}
+  .links.open{display:flex}
+  .lang button{padding:9px 12px}
+  .menu-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px}
+    .g2,.g3,.g4,.steps{grid-template-columns:1fr}
+  .ai-band,.contact{padding:32px 20px;border-radius:24px}
+  .hero{padding:20px 0 36px}
+  .hero-grid{gap:30px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn,.cta-wrap{width:100%;justify-content:center}
+  .cta-wrap .btn{width:100%;justify-content:center}
+  .doodle-arrow{display:none}
+  .chips{gap:8px}.chip{font-size:13px;padding:7px 12px}
+  .stat{padding:22px 18px}
+  .stat span{font-size:13px}
+  .sec-head{margin-bottom:20px}
+  .card,.svc{padding:20px}
+  .svc.feature .note{position:static;display:flex;margin:-4px 0 10px}
+  .badge{top:20px;right:20px}
+  .step::after{font-size:48px}
+  .contact form{padding:22px}
+  .clinks a{padding:14px 16px;font-size:15px;word-break:break-word}
+  .float{font-size:12.5px;padding:9px 12px;border-radius:14px}
+  .float b{font-size:17px}
+  .float.f1{left:-4px;bottom:44px}.float.f2{right:-4px;top:18px}
+  .ai-band .btn{width:100%;justify-content:center}
+}
+@media (max-width:380px){
+  .stat-row{grid-template-columns:1fr}
+  .stat{border-right:0}
+  .float.f2{display:none}
+}
+</style>
+<style>
+/* VARIANT C · "Stickers" — Slush: crushed display type, 1.5px black outlines, sticker labels, colour bands */
+:root{--outl:1.5px solid #16122E}
+h1,h2{font-family:"Oswald Variable","Oswald",var(--display)!important;font-weight:700!important;letter-spacing:-.01em;text-transform:none}
+.hero h1{font-size:clamp(50px,7.6vw,108px);line-height:.9}
+.hero h1{margin-bottom:48px}
+.hero h1 .squig svg{bottom:-.24em;height:.18em;left:2%;width:96%}
+.hero h1 .squig path{stroke-width:4}
+.svc.agents>p{max-width:none!important}
+
+/* about: career highlights instead of country chips */
+.hl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px;clear:both}
+.hlc{border:1.5px solid #16122E;border-radius:20px;padding:16px 18px;background:#fff}
+.hlc{grid-column:span 2}.hlc.h0,.hlc.h4{grid-column:span 3}.hlc.h4{transform:rotate(-.8deg);background:#FFE9EF}.hlc.h0{transform:rotate(.6deg);background:#FFF4CC}.hlc.h1{transform:rotate(-1deg)}.hlc.h2{transform:rotate(.8deg);background:#DCEEFF}.hlc.h3{transform:rotate(-.6deg);background:#E7FFF3}
+.hk{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#FFD731;border:1.5px solid #16122E;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.hlc p{font-size:14.5px;color:#3E3A55;margin:0}
+@media (max-width:860px){.hl{grid-template-columns:1fr}.hlc{grid-column:auto!important}.hlc{transform:none!important}}
+/* fit as persona stickers */
+.who-fit{display:grid;gap:22px;margin-top:6px}
+.wf-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.wf-lbl{white-space:nowrap;font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border:1.5px solid #16122E;border-radius:999px;justify-self:start;transform:rotate(-3deg)}
+.wf-lbl.yes{background:#B8F2D8}.wf-lbl.no{background:#fff;color:#8A86A0;border-style:dashed}
+.wf-lbl.yes::before{content:"✓ "}.wf-lbl.no::before{content:"✕ "}
+.wf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wf-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(66.6% + 5px)}
+.pc{position:relative;border:1.5px solid #16122E;border-radius:22px;padding:20px 20px 18px;transition:transform .25s}
+.pc b{display:block;font-size:18px;font-weight:800;margin:6px 0 4px}
+.pc p{font-size:15px;color:#3E3A55;margin:0}
+.pc .pe{font-size:30px;line-height:1}
+.pc.y1{background:#FFD731;transform:rotate(-1.5deg)}.pc.y2{background:#DCEEFF;transform:rotate(1.2deg)}.pc.y3{background:#fff;transform:rotate(-.8deg)}
+.pc:not(.n):hover{transform:rotate(0) translateY(-3px);box-shadow:4px 4px 0 #16122E}
+.pc.n{background:rgba(255,255,255,.55);border-style:dashed;border-color:#9A96B0;color:#6E6A85}
+.pc.n .pe{filter:grayscale(1);opacity:.6}
+.pc.n b{text-decoration:line-through;text-decoration-color:#F43F5E;text-decoration-thickness:2px;color:#4A4660}
+.pc.n p{color:#6E6A85}
+.stamp{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #F43F5E;color:#F43F5E;display:flex;align-items:center;justify-content:center;font-weight:800;transform:rotate(12deg)}
+@media (max-width:860px){.wf-row{grid-template-columns:1fr;gap:12px}.wf-cards,.wf-cards.two{grid-template-columns:1fr;max-width:none}.pc{transform:none!important}}
+
+@media (min-width:980px){.svc.agents .agent-grid{margin-top:18px}}
+h2{font-size:clamp(36px,5vw,62px);line-height:.92}
+h3{font-family:var(--body)!important;font-weight:800}
+.hero h1 em{color:var(--violet)}
+.btn{border:var(--outl)!important}
+.btn-primary{box-shadow:3px 3px 0 #16122E!important}
+.btn-primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #16122E!important}
+.card,.uc,.calc,.fit>div,form,.console,.stat-row,.feat,.ai-band,.contact{border:var(--outl)!important}
+.card{border-radius:26px}
+.card.svc:hover{transform:rotate(-.6deg) translateY(-3px);box-shadow:5px 5px 0 #16122E;border-color:#16122E}
+.chip,a.chip{border:var(--outl);font-weight:700}
+.chips .chip:nth-child(1){background:#FFD731;transform:rotate(-3deg)}
+.chips .chip:nth-child(2){background:#DCEEFF;transform:rotate(2deg)}
+.chips .chip:nth-child(3){background:#FFE1D6;transform:rotate(-2deg)}
+.chips .chip:nth-child(4){background:#E7FFF3;transform:rotate(3deg)}
+.chips .chip:nth-child(5){background:#EFE9FF;transform:rotate(-1deg)}
+.eyebrow{background:#FFD731;color:#16122E!important;border:var(--outl);border-radius:999px;padding:4px 12px;transform:rotate(-2deg);transform-origin:left}
+.eyebrow::before{color:#16122E!important}
+#services{background:#DCEEFF}
+#calc{background:#FFF4CC}
+#team{background:#FFE9EF}
+#fit{background:#E7FFF3}
+.ico{border:var(--outl);width:58px!important;height:58px!important;font-size:28px!important}
+.grid>.card:nth-child(4n+1) .ico{background:#FFD731!important}
+.grid>.card:nth-child(4n+2) .ico{background:#DCEEFF!important}
+.grid>.card:nth-child(4n+3) .ico{background:#FFE1D6!important}
+.grid>.card:nth-child(4n+4) .ico{background:#E7FFF3!important}
+.badge{border:var(--outl);transform:rotate(6deg)}
+.tl .tn{border:var(--outl);box-shadow:3px 3px 0 #16122E}
+.orbit .pl{border:3px solid #16122E!important}
+.memo,.core-memo{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(1.5px 0 0 #16122E) drop-shadow(-1.5px 0 0 #16122E) drop-shadow(0 1.5px 0 #16122E) drop-shadow(0 -1.5px 0 #16122E)!important}
+.memo-about{transform:rotate(12deg)}.memo-ct{transform:rotate(-14deg)}
+.note{font-size:28px}
+.stat-row{border-radius:26px}
+
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/logo.svg" alt="Piro Consulting logo">
+      <span>Piro Consulting<small>Boris Pirozhnikov</small></span>
+    </a>
+    <nav class="links" id="links">
+      <a data-i18n="nav_services" href="#services">Services</a>
+      <a href="#ai" data-i18n="nav_ai">AI</a>
+      <a href="#svc-agents" data-uc="agents" data-i18n="nav_uc">Examples</a>
+      <a data-i18n="nav_stories" href="#stories">Cases</a>
+      <a href="#process" data-i18n="nav_proc">How it works</a>
+      <a data-i18n="nav_team" href="#team">Team</a>
+      <a data-i18n="nav_about" href="#about">About</a>
+      <a data-i18n="nav_cta" href="#contact" class="btn btn-primary" style="padding:10px 18px;color:#fff">Let's talk</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="on">EN</button><button data-lang="ru">RU</button>
+      </div>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero spk-host" data-sparkles="22">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="script-name">Piro Consulting</span>
+      <div data-i18n="hero_eyebrow" class="eyebrow">Strategy · AI · Fintech · Travel</div>
+      <h1 data-i18n="hero_title">I find the real problem in your business and <span class="squig"><em>fix it</em><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 20 2, 35 12, 52 6 S 85 3, 98 7"/></svg></span>.</h1>
+      <p data-i18n="hero_lead" class="lead">Sometimes operations eat the margin. Sometimes the financial model doesn't add up, or a new market just won't open. Together with the owner I find the one problem that matters, and then my team and I help solve it hands-on. 15+ years in travel and fintech as COO, CEO and co-founder.</p>
+      <div class="cta-row">
+        <span class="cta-wrap"><a data-i18n="hero_cta1" href="#contact" class="btn btn-primary">Book a free call →</a>
+          <svg class="doodle-arrow" viewBox="0 0 64 70" fill="none" aria-hidden="true"><path d="M50 4 C 60 26, 44 48, 12 58" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M22 48 L 10 59 L 25 64" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <a data-i18n="hero_cta2" href="#services" class="btn btn-ghost">What I do</a>
+      </div>
+      <div class="chips">
+        <a class="chip" href="#svc-agents" data-uc="agents" data-i18n="chip_ag">🧠 AI agents</a>
+        <a class="chip" href="#svc-chatbots" data-uc="chatbots" data-i18n="chip_ai">💬 Chatbots</a>
+        <a class="chip" href="#svc-fintech" data-uc="fintech" data-i18n="chip_fin">💳 Fintech</a>
+        <a class="chip" href="#svc-travel" data-uc="travel" data-i18n="chip_travel">✈️ Travel</a>
+        <a class="chip" href="#svc-growth" data-uc="growth" data-i18n="chip_growth">🌱 Growth</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="glow"></div>
+      <img class="pimg" src="assets/boris.webp" alt="Portrait of Boris Pirozhnikov" width="813" height="1000" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
+      <div class="ring"></div>
+      <div class="frame">
+        <div class="mono">BP</div>
+        
+      </div>
+      <div class="float f1"><span class="typing"><i></i><i></i><i></i></span><span data-i18n="float1">AI agent is replying…</span></div>
+      <div class="float f2"><div><b>5×</b><span data-i18n="float2">client growth in a year</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat-row reveal spk-host dark-host" data-sparkles="10">
+      <div class="stat"><b>200+</b><span data-i18n="st1">requests an hour handled by AI agents in travel support</span></div>
+      <div class="stat"><b>10→60</b><span data-i18n="st2">team growth at Data Flow, 5 time zones</span></div>
+      <div class="stat"><b>5×</b><span data-i18n="st3">client growth in one year</span></div>
+      <div class="stat"><b>4</b><span data-i18n="st4">regions: Europe, the Middle East, India and the CIS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<svg class="wave wt" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V96C420 4 1040 8 1440 58V120z"/></svg>
+<section id="who" class="white spk-host who-bg" data-sparkles="18">
+  <div class="drift d1" aria-hidden="true"></div><div class="drift d2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="note" data-i18n="who_eyebrow" style="margin-bottom:4px">sound familiar?</span>
+      <h2 data-i18n="who_title">Where it usually hurts</h2></div>
+      <p data-i18n="who_lead" class="lead">I work with owners and C-level of small and mid-sized companies. Often the real problem turns out to be different from the one you came with.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="ico">🔥</div><h3 data-i18n="w1t">Operations eat the margin</h3><p data-i18n="w1p">Too many people doing the same things by hand, and every new client makes it worse.</p></div>
+      <div class="card reveal"><div class="ico">🧮</div><h3 data-i18n="w2t">Numbers don't add up</h3><p data-i18n="w2p">The financial model is off and nobody really knows where the money goes.</p></div>
+      <div class="card reveal"><div class="ico">🚪</div><h3 data-i18n="w3t">A new market won't open</h3><p data-i18n="w3p">The expansion plan is stuck: wrong partners, wrong order of steps, no team on the ground.</p></div>
+      <div class="card reveal"><div class="ico">🌍</div><h3 data-i18n="w4t">New suppliers, new country</h3><p data-i18n="w4p">Suppliers abroad, a new jurisdiction, a team to build from scratch.</p></div>
+    </div>
+  </div>
+</section>
+<svg class="wave wb" style="background:#DCEEFF" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0V30C380 112 980 112 1440 26V0z"/></svg>
+
+<!-- SERVICES -->
+<section id="services" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div data-i18n="svc_eyebrow" class="eyebrow">What I do</div>
+      <h2 data-i18n="svc_title">What I help with</h2></div>
+      <p data-i18n="svc_lead" class="lead">Almost every project starts with an audit. Click a card to see examples.</p>
+    </div>
+    <div class="grid g2">
+      <div id="svc-agents" data-uc="agents" class="card svc agents reveal">
+        <span data-i18n="new" class="badge">NEW</span>
+        <div class="ico" style="background:rgba(184,242,216,.15)">🧠</div>
+        <h3 data-i18n="s5t">AI agents for operations</h3>
+        <p data-i18n="s5p">Agents that take over routine work. They read requests, decide within your rules, work in your CRM and payment systems, and call a person when needed. A few senior people can run what used to need a whole department.</p>
+        <div class="agent-grid">
+          <div class="agent"><span class="ai">🎧</span><b data-i18n="a1t">Support agent</b><span data-i18n="a1p">Answers customers 24/7, handles changes, refunds and tickets</span></div>
+          <div class="agent"><span class="ai">⚙️</span><b data-i18n="a2t">Operations agent</b><span data-i18n="a2p">Processes orders, updates the back office, makes sure nothing gets stuck</span></div>
+          <div class="agent"><span class="ai">📊</span><b data-i18n="a3t">Finance agent</b><span data-i18n="a3p">Reconciles payments, prepares reports, flags anything odd</span></div>
+          <div class="agent"><span class="ai">🤝</span><b data-i18n="a4t">Sales agent</b><span data-i18n="a4p">Finds leads, writes to them and follows up so deals don't get lost</span></div>
+        </div>
+        <button type="button" class="uc-btn" data-uc="agents" data-i18n="uc_btn">See examples →</button>
+      </div>
+      <div id="svc-chatbots" data-uc="chatbots" class="card svc feature reveal">
+        <span data-i18n="new" class="badge">NEW</span>
+        <div class="ico">🤖</div>
+        <h3 data-i18n="s1t">AI chatbots</h3>
+        <p data-i18n="s1p">Bots for your website, WhatsApp and Telegram that actually answer customers properly.</p>
+        <ul>
+          <li data-i18n="s1a">Customer support on the website and in messengers</li>
+          <li data-i18n="s1b">An internal helper for your team</li>
+          <li data-i18n="s1c">Connected to your CRM and payments</li>
+          <li data-i18n="s1d">We pick the tools and set everything up</li>
+        </ul>
+        <button type="button" class="uc-btn" data-uc="chatbots" data-i18n="uc_btn">See examples →</button>
+      </div>
+      <div id="svc-fintech" data-uc="fintech" class="card svc reveal">
+        <div class="ico">💳</div>
+        <h3 data-i18n="s2t">Fintech & payments</h3>
+        <p data-i18n="s2p">Product, operations and money flows for fintech companies.</p>
+        <ul>
+          <li data-i18n="s2a">Unit economics and a financial model you can trust</li>
+          <li data-i18n="s2b">Payment providers, banks and fees</li>
+          <li data-i18n="s2c">Compliance: PCI DSS, KYC, AML</li>
+          <li data-i18n="s2d">Cash flow and numbers for investors</li>
+        </ul>
+        <button type="button" class="uc-btn" data-uc="fintech" data-i18n="uc_btn">See examples →</button>
+      </div>
+      <div id="svc-travel" data-uc="travel" class="card svc reveal">
+        <div class="ico">✈️</div>
+        <h3 data-i18n="s3t">Travel tech</h3>
+        <p data-i18n="s3p">I was COO of an online travel agency, so I know how it works inside.</p>
+        <ul>
+          <li data-i18n="s3a">Operations for OTAs, agencies and consolidators</li>
+          <li data-i18n="s3b">GDS and NDC, terms with suppliers</li>
+          <li data-i18n="s3c">Partnerships with airlines and airports</li>
+          <li data-i18n="s3d">Automating changes, refunds and fare rules</li>
+        </ul>
+        <button type="button" class="uc-btn" data-uc="travel" data-i18n="uc_btn">See examples →</button>
+      </div>
+      <div id="svc-growth" data-uc="growth" class="card svc reveal">
+        <div class="ico">📈</div>
+        <h3 data-i18n="s4t">Growth & new markets</h3>
+        <p data-i18n="s4p">Structure, people and processes for a company that is growing.</p>
+        <ul>
+          <li data-i18n="s4a">Building and running small, strong teams</li>
+          <li data-i18n="s4b">Processes, roles and KPIs</li>
+          <li data-i18n="s4c">Entering new markets and jurisdictions</li>
+          <li data-i18n="s4d">Part-time COO or CEO while you grow</li>
+        </ul>
+        <button type="button" class="uc-btn" data-uc="growth" data-i18n="uc_btn">See examples →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI BAND -->
+<svg class="wave wt" style="background:#DCEEFF" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V44C520 118 1120 -6 1440 92V120z"/></svg>
+<section class="white" id="ai" style="padding-top:20px">
+  <div class="wrap">
+    <div class="ai-band reveal spk-host dark-host" data-sparkles="16">
+      <div>
+        <div data-i18n="ai_eyebrow" class="eyebrow" style="color:var(--mint)">AI in practice</div>
+        <h2 data-i18n="ai_title">We replaced a 25-person operations team with AI agents.</h2>
+        <p data-i18n="ai_lead" class="lead">In a fintech company, the agents are now run by four senior people. Requests get answered in minutes instead of days, and leads stopped getting lost.</p>
+        <ul class="ai-list">
+          <li><span>🔍</span><div data-i18n="ai1"><b>Look inside.</b> We find where people do the same thing over and over.</div></li>
+          <li><span>🛠️</span><div data-i18n="ai2"><b>Build and connect.</b> Agents and bots work inside your CRM, payments and messengers.</div></li>
+          <li><span>📊</span><div data-i18n="ai3"><b>Stay and tune.</b> We count saved hours and errors, and keep improving.</div></li>
+        </ul>
+        <a data-i18n="ai_cta" href="#contact" class="btn btn-primary" >See where AI can help you →</a>
+      </div>
+      <div class="console" id="console" aria-label="Demo: AI agents closing requests">
+        <div class="cbar"><span class="live"><i></i><b data-i18n="cn_live">AI agents · live</b></span><span class="cdemo" data-i18n="cn_demo">demo</span></div>
+        <div class="ckpi"><div><b id="cnDone">1 284</b><span data-i18n="cn_k1">closed today</span></div><div><b id="cnAvg">38s</b><span data-i18n="cn_k2">avg. response</span></div><div><b>4</b><span data-i18n="cn_k3">people supervising</span></div></div>
+        <ul class="cfeed" id="cnFeed"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave wb" style="background:#FFF4CC" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0V70C300 -10 820 116 1440 40V0z"/></svg>
+
+<!-- CALCULATOR -->
+<section id="calc" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="cl_eyebrow">AI check</div>
+      <h2 data-i18n="cl_title">Where can AI save your team time?</h2></div>
+      <p class="lead" data-i18n="cl_lead">Three questions. You'll see what to automate first and roughly how much time and money it frees up.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="cin">
+        <div class="q"><div class="qn"><span>1</span><b data-i18n="cl_q1">Your industry</b></div>
+          <div class="seg" id="cInd">
+            <button type="button" data-v="travel" class="on" data-i18n="cl_i1">✈️ Travel</button><button type="button" data-v="fintech" data-i18n="cl_i2">💳 Fintech</button><button type="button" data-v="ecom" data-i18n="cl_i3">🛒 E-commerce</button><button type="button" data-v="b2b" data-i18n="cl_i4">💼 Services / B2B</button>
+          </div></div>
+        <div class="q"><div class="qn"><span>2</span><b data-i18n="cl_q2">What does your team still do by hand?</b></div>
+          <div class="pick" id="cProc"></div></div>
+        <div class="q"><div class="qn"><span>3</span><b data-i18n="cl_q3">Your team</b></div>
+          <div class="sl"><label for="ce"><span data-i18n="cl_emp">People in support, operations, finance and sales</span><output id="ceo">10</output></label><input type="range" id="ce" min="1" max="200" value="10"></div>
+          <div class="sl"><label for="cs"><span data-i18n="cl_sal">Average monthly cost per person, €</span><output id="cso">3 000</output></label><input type="range" id="cs" min="1000" max="9000" step="250" value="3000"></div>
+        </div>
+      </div>
+      <div class="cout spk-host dark-host" data-sparkles="8">
+        <div class="lbl" data-i18n="cl_month">AI could free up per month</div>
+        <div class="big"><span id="chm">0</span> <small data-i18n="cl_hrs_u">hours</small></div>
+        <div class="row2">
+          <div><b id="cmo">€0</b><span data-i18n="cl_vm">value per month</span></div>
+          <div><b id="cyr">€0</b><span data-i18n="cl_year">per year</span></div>
+          <div><b id="cfte">0</b><span data-i18n="cl_fte">people freed for growth</span></div>
+        </div>
+        <div class="meter"><div class="mlbl"><span data-i18n="cl_share">Share of routine work AI can take</span><b id="cpct">0%</b></div><div class="bar"><i id="cbar"></i></div></div>
+        <div class="recs"><div class="rt" data-i18n="cl_recs">Start here:</div><ol id="cRecs"></ol></div>
+        <a href="#contact" class="btn btn-primary" id="calcGo" style="justify-content:center" data-i18n="cl_cta">Talk it through on a free call →</a>
+        <div class="fine" data-i18n="cl_fine">An estimate based on typical automation levels. The audit gives the real numbers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<svg class="wave wt" style="background:#FFF4CC" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V104C900 0 1300 18 1440 70V120z"/></svg>
+<section class="white" id="process">
+  <div class="wrap">
+    <div class="reveal" style="max-width:720px;margin-bottom:26px">
+      <div class="eyebrow" data-i18n="hw_eyebrow">How it works</div>
+      <h2 data-i18n="hw_title">From the first call to a working result</h2>
+    </div>
+    <ol class="tl reveal">
+      <li><span class="tn">1</span><div><span class="tm" data-i18n="hw1m">Free · 30–60 min</span><h3 data-i18n="hw1t">Call</h3><p data-i18n="hw1p">You tell me what's going on. I tell you honestly whether I can help.</p></div></li>
+      <li><span class="tn">2</span><div><span class="tm" data-i18n="hw2m">About a month · from €10,000</span><h3 data-i18n="hw2t">Audit</h3><p data-i18n="hw2p">We look at the business from the inside and find the real problem. Or we take your specific goal with a KPI and estimate it.</p></div></li>
+      <li><span class="tn">3</span><div><span class="tm" data-i18n="hw3m">End of the audit</span><h3 data-i18n="hw3t">Plan</h3><p data-i18n="hw3p">What we found, what to do, in what order and what it will give you.</p></div></li>
+      <li><span class="tn">4</span><div><span class="tm" data-i18n="hw4m">Your choice</span><h3 data-i18n="hw4t">Do it</h3><p data-i18n="hw4p">Your team does it with the plan, or my managers and engineers do it together with your people.</p></div></li>
+    </ol>
+    <p class="hw-note reveal" data-i18n="hw_note">The audit usually costs €10,000–20,000, depending on the size of the company. After that, the price depends on the scope and how many people we bring in.</p>
+  </div>
+</section>
+<svg class="wave wb" style="background:#E7FFF3" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0V24C160 104 700 116 1440 50V0z"/></svg>
+
+<!-- FIT -->
+<section id="fit">
+  <div class="wrap">
+    <h2 class="reveal" data-i18n="fit_title">Will we get along?</h2>
+    <span class="note reveal" data-i18n="fit_hand">we work ninja-style: fly in, show, get it done 🥷</span>
+    <div class="who-fit reveal">
+      <div class="wf-row">
+        <div class="wf-lbl yes" data-i18n="fit_yes_t">Our clients</div>
+        <div class="wf-cards">
+          <div class="pc y1"><span class="pe">👑</span><b data-i18n="fp1t">Owner or C-level</b><p data-i18n="fy1">You make the decisions yourself.</p></div>
+          <div class="pc y2"><span class="pe">⚡</span><b data-i18n="fp2t">Needs speed</b><p data-i18n="fy2">Look, decide, do. In weeks.</p></div>
+          <div class="pc y3"><span class="pe">🔍</span><b data-i18n="fp3t">Not sure what's broken</b><p data-i18n="fy3">And you want to find out.</p></div>
+        </div>
+      </div>
+      <div class="wf-row">
+        <div class="wf-lbl no" data-i18n="fit_no_t">Not our clients</div>
+        <div class="wf-cards two">
+          <div class="pc n"><span class="pe">🏛️</span><span class="stamp">✕</span><b data-i18n="fn1t">Big corporation</b><p data-i18n="fn1">Budget cycles and tenders. Too slow for our ninja style.</p></div>
+          <div class="pc n"><span class="pe">🎯</span><span class="stamp">✕</span><b data-i18n="fn2t">One narrow task</b><p data-i18n="fn2">Hiring, a code audit or bookkeeping. A narrow specialist will do that better.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<svg class="wave wt" style="background:#E7FFF3" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V60C280 -4 760 2 1440 96V120z"/></svg>
+<section class="white" id="stories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><h2 data-i18n="st_title">What we've done</h2></div>
+    </div>
+    <div class="feat reveal">
+      <span class="tag" data-i18n="t0">🤖 AI agents · fintech</span>
+      <h3 data-i18n="t0t">A 25-person operations team replaced by AI agents</h3>
+      <p data-i18n="t0p">A fintech company ran its operations by hand with 25 people. We moved the work to AI agents run by four senior people. Integrations that used to take weeks now take a day.</p>
+      <div class="fr" data-i18n="t0r"><span><b>Hundreds</b> of requests instead of dozens</span><span>Answers in <b>minutes</b> instead of days</span><span><b>No lost</b> leads</span></div>
+    </div>
+    <div class="feat f2 reveal">
+      <span class="tag" data-i18n="t1">🚀 AI product · travel</span>
+      <h3 data-i18n="t1t">An AI startup from an idea on a napkin to paying clients</h3>
+      <p data-i18n="t1p">I came up with the idea, founded the company and led it: an AI platform that runs customer support for travel agencies, airlines and consolidators. Agents take requests from any channel, check fares and rules, handle changes and refunds and update the back office. We connected GDS, NDC and B2B APIs, CRMs and payment providers, and signed the first paying client.</p>
+      <div class="fr" data-i18n="t1r"><span><b>200+</b> tickets an hour</span><span><b>87%</b> fewer fare-policy errors</span><span>From idea to <b>live production</b></span></div>
+    </div>
+    <div class="grid g2">
+      <div class="card story reveal"><span data-i18n="t5" class="tag">✈️ Travel · India &amp; Middle East</span><h3 data-i18n="t5t">An online travel agency brought to break-even</h3><p data-i18n="t5p">For two years I worked alongside an OTA in India and the Middle East: rebuilt sales and unit economics, reassembled the team and set up the finance and legal infrastructure.</p><div data-i18n="t5r" class="result"><b>Break-even</b> and healthy unit economics</div></div>
+      <div class="card story reveal"><span data-i18n="t2" class="tag">🤝 Negotiations</span><h3 data-i18n="t2t">A client grew 5× in a year</h3><p data-i18n="t2p">After tough international negotiations I got an upfront payment and a big bonus. With that cash we renegotiated with key traffic suppliers and took more of the market.</p><div data-i18n="t2r" class="result">Client grew <b>5×</b> in a single year</div></div>
+      <div class="card story reveal"><span data-i18n="t3" class="tag">🏆 Sales</span><h3 data-i18n="t3t">Won a tender against market leaders</h3><p data-i18n="t3p">We met everyone who mattered on the client side and worked out the price economics and a product plan for the year. That is how we beat the big players.</p><div data-i18n="t3r" class="result">A tender worth <b>hundreds of millions</b> of rubles</div></div>
+      <div class="card story reveal"><span data-i18n="t4" class="tag">🧪 Research</span><h3 data-i18n="t4t">Proved demand on a tiny budget</h3><p data-i18n="t4p">The client had heavy bureaucracy and no experience in the field. We ran a cheap product test and showed the shareholders real data on demand and profit.</p><div data-i18n="t4r" class="result">Budget allocated and a <b>large-scale project</b> approved</div></div>
+    </div>
+  </div>
+</section>
+<svg class="wave wb" style="background:#FFE9EF" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0V40C640 120 1180 90 1440 18V0z"/></svg>
+
+<!-- ABOUT -->
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap team-band">
+    <div class="orbit reveal" id="orbit" style="order:2">
+      <div class="ringline" aria-hidden="true"></div><div class="ringline r2" aria-hidden="true"></div>
+      <button type="button" class="core" aria-label="Boris Pirozhnikov, founder"><img class="core-memo" src="assets/memoji-idea.png" alt=""><b data-i18n="orb_name">Boris</b><span data-i18n="orb">founder</span></button><span class="tip ctip"><b data-i18n="tip_boris">Boris Pirozhnikov</b><em class="role" data-i18n="tr_boris">Founder & lead consultant</em><span data-i18n="tipd_boris">15+ years in travel and fintech as COO, CEO and co-founder. Hands-on: he stays after the presentation and does the work with you.</span></span>
+      <button type="button" class="pl" style="left:50.0%;top:8.0%;animation-delay:-0.0s" aria-label="Alex, CTO & architect"><img src="assets/team/alex.svg" alt=""><span class="tip"><b data-i18n="tip_alex">Alex</b><em class="role" data-i18n="tr_alex">CTO & architect</em><span data-i18n="tipd_alex">25 years in software architecture and engineering leadership. Designs scalable platforms, AI agents and integrations.</span></span></button>
+      <button type="button" class="pl r" style="left:86.4%;top:29.0%;animation-delay:-0.8s" aria-label="Kate, Finance"><img src="assets/team/finance-f.svg" alt=""><span class="tip"><b data-i18n="tip_kate">Kate</b><em class="role" data-i18n="tr_kate">Finance</em><span data-i18n="tipd_kate">15 years in finance. Financial models, reporting, unit economics and investor-ready numbers.</span></span></button>
+      <button type="button" class="pl r" style="left:86.4%;top:71.0%;animation-delay:-1.6s" aria-label="Anastasia, BizDev & operations"><img src="assets/team/marketing.svg" alt=""><span class="tip"><b data-i18n="tip_anastasia">Anastasia</b><em class="role" data-i18n="tr_anastasia">BizDev & operations</em><span data-i18n="tipd_anastasia">20 years in business development and operations. Builds partnerships, sales and processes that scale.</span></span></button>
+      <button type="button" class="pl" style="left:50.0%;top:92.0%;animation-delay:-2.4s" aria-label="Tatiana, Product, travel tech"><img src="assets/team/product.svg" alt=""><span class="tip"><b data-i18n="tip_tatiana">Tatiana</b><em class="role" data-i18n="tr_tatiana">Product, travel tech</em><span data-i18n="tipd_tatiana">15 years in travel-tech product: rail, hotels and aviation. From customer research to launch.</span></span></button>
+      <button type="button" class="pl l" style="left:13.6%;top:71.0%;animation-delay:-3.2s" aria-label="Lyubov, Aviation expert"><img src="assets/team/aviation.svg" alt=""><span class="tip"><b data-i18n="tip_lyubov">Lyubov</b><em class="role" data-i18n="tr_lyubov">Aviation expert</em><span data-i18n="tipd_lyubov">20 years in the aviation industry: airline operations, distribution and partnerships.</span></span></button>
+      <button type="button" class="pl l" style="left:13.6%;top:29.0%;animation-delay:-4.0s" aria-label="Kseniya, Customer support"><img src="assets/team/support.svg" alt=""><span class="tip"><b data-i18n="tip_kseniya">Kseniya</b><em class="role" data-i18n="tr_kseniya">Customer support</em><span data-i18n="tipd_kseniya">20 years in customer support. Builds support teams, service quality and AI agents that answer 24/7.</span></span></button>
+    </div>
+    <div class="reveal">
+      <div data-i18n="tm_eyebrow" class="eyebrow">The team</div>
+      <h2 data-i18n="tm_title">Boris + people with 15–25 years in the field</h2>
+      <p data-i18n="tm_lead" class="lead">You talk to me, and behind me there is a team of senior experts. For each project I bring in the people it needs. They work together with your team, inside your processes.</p>
+      <span data-i18n="note_team" class="note team-hint">hover over the team to meet them <svg viewBox="0 0 44 30" fill="none" aria-hidden="true"><path d="M3 6 C 14 26, 30 26, 40 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M32 13 L 41 13 L 39 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="team-facts"><div><b>6</b><span data-i18n="tf1">senior experts</span></div><div><b>115+</b><span data-i18n="tf2">years of experience combined</span></div><div><b>1</b><span data-i18n="tf3">person to talk to: me</span></div></div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave wt" style="background:#FFE9EF" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V88C500 28 900 14 1440 76V120z"/></svg>
+<section class="white" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <img class="memo memo-about" src="assets/memoji-wink.png" alt="" onerror="this.remove()">
+      <div data-i18n="ab_eyebrow" class="eyebrow">About me</div>
+      <h2 data-i18n="ab_title">Hey, I'm Boris <span class="hand">👋</span></h2>
+      <p data-i18n="ab_p1" class="lead" style="margin-bottom:18px">I left a COO job at the peak of my career, right before COVID. I had a line of clients who wanted to enter new markets. Then the pandemic hit and all of it disappeared overnight, so I rebuilt from zero.</p>
+      <p data-i18n="ab_p2" style="color:var(--muted)">Today almost all my clients come by word of mouth. They come for the expertise and stay because we do the work with them. I'm basically an AI forward-deployed engineer for your business: I come in, find the problem and help fix it on the spot.</p>
+      <div class="hl">
+        <div class="hlc h0"><span class="hk" data-i18n="hl0k">AI startup · co-founder</span><p data-i18n="hl0">Took an AI support platform for travel agencies and airlines from an idea to a live product with paying clients: 200+ tickets an hour, 87% fewer fare errors.</p></div>
+        <div class="hlc h4"><span class="hk" data-i18n="hl4k">OTA · India &amp; Middle East</span><p data-i18n="hl4">Guided an online travel agency for two years: took it to break-even and healthy unit economics, rebuilt the team and set up its finance and legal infrastructure.</p></div>
+        <div class="hlc h1"><span class="hk" data-i18n="hl1k">Kupibilet · COO</span><p data-i18n="hl1">Partnership with Travelport, contracts with airlines, banks and IATA. Built marketing, finance, legal and analytics from scratch.</p></div>
+        <div class="hlc h2"><span class="hk" data-i18n="hl2k">Sheremetyevo Airport</span><p data-i18n="hl2">Worked with the commercial VP of Russia's largest airport on new revenue streams.</p></div>
+        <div class="hlc h3"><span class="hk" data-i18n="hl3k">Data Flow · CEO</span><p data-i18n="hl3">Rebuilt the product with a new architecture in 12 months and grew the team from 10 to 60 without new investment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave wb" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0V52C340 118 1100 -8 1440 64V0z"/></svg>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal spk-host dark-host" data-sparkles="16">
+      <div>
+        <div data-i18n="ct_eyebrow" class="eyebrow" style="color:var(--mint)">Let's talk</div>
+        <h2 data-i18n="ct_title">Tell me what's going on</h2>
+        <p data-i18n="ct_lead" class="lead">The first call is free. We'll figure out together whether I can help.</p>
+        <div class="ct-note"><span data-i18n="note_ct" class="note" style="color:var(--mint)">psst… I don't bite 🙂</span><img class="memo memo-ct" src="assets/memoji-thumbs.png" alt="" onerror="this.remove()"></div>
+        <div class="clinks">
+          <a href="mailto:boris@pirozhnikov.info"><span>✉️</span>boris@pirozhnikov.info</a>
+          <a href="https://t.me/sirob17" target="_blank" rel="noopener"><span>✈️</span>Telegram · @sirob17</a>
+          <a href="https://wa.me/message/GPHFYDGGLPF3O1" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
+          <a href="https://www.linkedin.com/in/pirozhnikov-boris/" target="_blank" rel="noopener"><span>💼</span>LinkedIn</a>
+        </div>
+      </div>
+      <form id="form">
+        <div class="fields">
+        <div><label data-i18n="fm_name" for="fn">Your name</label><input id="fn" name="name" autocomplete="name" required></div>
+        <div><label data-i18n="fm_contact" for="fc">Email or phone</label><input id="fc" name="contact" autocomplete="email" required></div>
+        <div><label data-i18n="fm_topic" for="ft">What do you need help with?</label>
+          <select id="ft" name="topic">
+            <option data-i18n="o0">AI agents for operations</option>
+            <option data-i18n="o1">AI chatbots</option>
+            <option data-i18n="o2">Fintech & payments</option>
+            <option data-i18n="o3">Travel tech</option>
+            <option data-i18n="o4">Growth & new markets</option>
+            <option data-i18n="o5">Not sure yet</option>
+          </select></div>
+        <div><label data-i18n="fm_msg" for="fm">A few words about the task</label><textarea id="fm" name="message" rows="4"></textarea><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+        <button data-i18n="fm_send" class="btn btn-primary" type="submit" style="justify-content:center">Send →</button>
+        <p data-i18n="fm_note" class="fnote">By sending, you agree to the processing of your personal data under the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+        <div class="sent" role="status" aria-live="polite"><img class="memo" src="assets/memoji-idea.png" alt="" style="width:96px;height:96px;margin:0 auto 6px" onerror="this.outerHTML='<span class=&quot;big&quot;>📬</span>'"><h3 class="ok" data-i18n="ok_t">Got it, thank you!</h3><p class="ok" data-i18n="ok_p">I'll get back to you within one business day. If it's urgent, message me on Telegram.</p><h3 class="mt" data-i18n="snt_t">Almost there!</h3><p data-i18n="snt_p">Your email app should open with the message ready to send. If it didn't, write to boris@pirozhnikov.info or message me on Telegram.</p><div class="row"><button data-i18n="snt_copy" type="button" class="btn btn-primary btn-sm" id="copyMail">Copy email</button><a class="btn btn-ghost btn-sm" href="https://t.me/sirob17" target="_blank" rel="noopener">Telegram</a><button data-i18n="snt_again" type="button" class="btn btn-ghost btn-sm" id="again">New message</button></div></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Piro Consulting · Boris Pirozhnikov</span>
+    <span class="flinks"><a href="privacy.html" data-i18n="ft_pp">Privacy policy</a><a href="imprint.html" data-i18n="ft_im">Legal notice</a></span>
+  </div>
+</footer>
+<div class="ucm" id="ucm" role="dialog" aria-modal="true" aria-labelledby="ucTitle">
+  <div class="bd" data-close></div>
+  <div class="sheet">
+    <div class="top"><div><div class="eyebrow" data-i18n="uc_eyebrow">Examples</div><h2 id="ucTitle" data-i18n="uc_title">What we can build for you</h2></div><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="uc-tabs" id="ucTabs"></div>
+    <div class="uc-grid" id="ucGrid"></div>
+    <p class="uc-foot" data-i18n="uc_foot">Example scenarios. Scope, timeline and success metrics are agreed for every project.</p>
+  </div>
+</div>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+const RU = {
+  nav_services:"Услуги", nav_ai:"AI", nav_uc:"Примеры", nav_stories:"Кейсы", nav_proc:"Как работаем", nav_team:"Команда", nav_about:"Обо мне", nav_cta:"Написать мне",
+  hero_eyebrow:"Стратегия · AI · Финтех · Travel",
+  hero_title:"Нахожу главную проблему в бизнесе и <span class=\"squig\"><em>решаю её</em><svg viewBox=\"0 0 100 12\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M2 8 C 20 2, 35 12, 52 6 S 85 3, 98 7\"/></svg></span>.",
+  hero_lead:"Иногда маржу съедает операционка. Иногда финмодель кривая, и непонятно, что вообще происходит. Или новый рынок никак не открывается. Вместе с владельцем я нахожу ту самую главную проблему, и дальше мы с командой помогаем её решить руками. 15+ лет в travel и финтехе: был COO, CEO и сооснователем.",
+  hero_cta1:"Созвониться бесплатно →", hero_cta2:"Чем я занимаюсь",
+  chip_ag:"🧠 AI-агенты", chip_ai:"💬 Чат-боты", chip_fin:"💳 Финтех", chip_travel:"✈️ Travel", chip_growth:"🌱 Рост",
+  float1:"AI-агент отвечает…", float2:"рост клиента за год",
+  st1:"заявок в час обрабатывают AI-агенты в поддержке travel", st2:"рост команды в Data Flow, 5 часовых поясов", st3:"рост клиента за один год", st4:"региона: Европа, Ближний Восток, Индия и СНГ",
+  who_eyebrow:"знакомо?", who_title:"Где обычно болит",
+  who_lead:"Я работаю с владельцами и C-level небольших и средних компаний. Часто главная проблема оказывается не той, с которой ко мне пришли.",
+  w1t:"Операционка съедает маржу", w1p:"Много людей делают руками одно и то же, и каждый новый клиент делает только хуже.",
+  w2t:"Цифры не сходятся", w2p:"Финмодель кривая, и никто толком не понимает, куда уходят деньги.",
+  w3t:"Новый рынок не открывается", w3p:"План выхода буксует: не те партнёры, не тот порядок шагов, нет команды на месте.",
+  w4t:"Новые поставщики, новая страна", w4p:"Поставщики за границей, новая юрисдикция, команду надо собрать с нуля.",
+  svc_eyebrow:"Чем я занимаюсь", svc_title:"С чем я помогаю", svc_lead:"Почти любой проект начинается с аудита. Нажми на карточку, чтобы посмотреть примеры.",
+  new:"НОВОЕ",
+  s5t:"AI-агенты для операционки", s5p:"Агенты, которые забирают рутину. Читают запросы, принимают решения по твоим правилам, работают в CRM и платёжных системах и зовут человека, когда нужно. Несколько сильных людей управляют тем, на что раньше нужен был целый отдел.",
+  a1t:"Агент поддержки", a1p:"Отвечает клиентам 24/7, ведёт обмены, возвраты и тикеты",
+  a2t:"Операционный агент", a2p:"Обрабатывает заказы, обновляет бэк-офис, следит, чтобы ничего не застревало",
+  a3t:"Финансовый агент", a3p:"Сверяет платежи, готовит отчёты, замечает странности",
+  a4t:"Агент продаж", a4p:"Ищет лидов, пишет им и напоминает о себе, чтобы сделки не терялись",
+  uc_btn:"Смотреть примеры →",
+  s1t:"AI-чат-боты", s1p:"Боты для сайта, WhatsApp и Telegram, которые нормально отвечают клиентам.",
+  s1a:"Поддержка клиентов на сайте и в мессенджерах", s1b:"Внутренний помощник для команды", s1c:"Подключены к CRM и платежам", s1d:"Сами подбираем инструменты и всё настраиваем",
+  s2t:"Финтех и платежи", s2p:"Продукт, операционка и денежные потоки для финтех-компаний.",
+  s2a:"Юнит-экономика и финмодель, которой можно верить", s2b:"Платёжные провайдеры, банки, комиссии", s2c:"Комплаенс: PCI DSS, KYC, AML", s2d:"Cash flow и цифры для инвесторов",
+  s3t:"Travel tech", s3p:"Я был COO онлайн-турагентства, так что знаю эту кухню изнутри.",
+  s3a:"Операционка OTA, агентств и консолидаторов", s3b:"GDS и NDC, условия с поставщиками", s3c:"Партнёрства с авиакомпаниями и аэропортами", s3d:"Автоматизация обменов, возвратов и тарифных правил",
+  s4t:"Рост и новые рынки", s4p:"Структура, люди и процессы для компании, которая растёт.",
+  s4a:"Собираю и веду небольшие сильные команды", s4b:"Процессы, роли, KPI", s4c:"Выход на новые рынки и в новые юрисдикции", s4d:"COO или CEO на часть времени, пока ты растёшь",
+  ai_eyebrow:"AI на практике", ai_title:"Мы заменили операционную команду из 25 человек на AI-агентов.",
+  ai_lead:"В одной финтех-компании агентами теперь управляют четыре сильных специалиста. Заявки обрабатываются за минуты вместо дней, и лиды больше не теряются.",
+  ai1:"<b>Смотрим изнутри.</b> Находим, где люди снова и снова делают одно и то же.",
+  ai2:"<b>Собираем и подключаем.</b> Агенты и боты работают в твоих CRM, платежах и мессенджерах.",
+  ai3:"<b>Остаёмся рядом.</b> Считаем сэкономленные часы и ошибки и продолжаем улучшать.",
+  ai_cta:"Узнать, где тебе поможет AI →",
+  cn_live:"AI-агенты · онлайн", cn_demo:"демо", cn_k1:"закрыто сегодня", cn_k2:"среднее время ответа", cn_k3:"человека следят",
+  cl_eyebrow:"AI-проверка", cl_title:"Где AI сэкономит время твоей команде?", cl_lead:"Три вопроса, и ты увидишь, что автоматизировать первым и сколько примерно времени и денег это освободит.",
+  cl_q1:"Твоя отрасль", cl_i1:"✈️ Travel", cl_i2:"💳 Финтех", cl_i3:"🛒 E-commerce", cl_i4:"💼 Услуги / B2B",
+  cl_q2:"Что твоя команда до сих пор делает руками?", cl_q3:"Твоя команда",
+  cl_emp:"Людей в поддержке, операционке, финансах и продажах", cl_sal:"Средняя стоимость человека в месяц, €",
+  cl_month:"AI может освободить в месяц", cl_hrs_u:"часов", cl_vm:"в деньгах за месяц", cl_year:"за год", cl_fte:"людей можно перевести на рост",
+  cl_share:"Сколько рутины может забрать AI", cl_recs:"С чего начать:", cl_cta:"Обсудить на бесплатном созвоне →",
+  cl_fine:"Это оценка по типичному уровню автоматизации. Точные цифры покажет аудит.",
+  hw_eyebrow:"Как мы работаем", hw_title:"От первого звонка до результата",
+  hw1m:"Бесплатно · 30–60 мин", hw1t:"Созвон", hw1p:"Ты рассказываешь, что происходит. Я честно говорю, могу ли помочь.",
+  hw2m:"Около месяца · от €10 000", hw2t:"Аудит", hw2p:"Смотрим на бизнес изнутри и находим настоящую проблему. Или берём твою конкретную задачу с KPI и оцениваем её.",
+  hw3m:"В конце аудита", hw3t:"План", hw3p:"Что нашли, что делать, в каком порядке и что это даст.",
+  hw4m:"Как тебе удобнее", hw4t:"Делаем", hw4p:"Твоя команда делает сама по плану, или мои управленцы и инженеры делают это вместе с твоими людьми.",
+  hw_note:"Аудит обычно стоит €10 000–20 000, в зависимости от размера компании. Дальше цена зависит от объёма работы и того, сколько людей нужно подключить.",
+  fp1t:"Владелец или C-level", fp2t:"Нужна скорость", fp3t:"Непонятно, что сломалось", fn1t:"Большая корпорация", fn2t:"Одна узкая задача",
+  fit_title:"Сработаемся ли мы?", fit_hand:"мы работаем как ниндзя: влетели, показали, сделали 🥷",
+  fit_yes_t:"Наши клиенты", fy1:"Решения принимаешь сам.", fy2:"Посмотрели, решили, сделали. За недели.", fy3:"И хочется разобраться.",
+  fit_no_t:"Не наши клиенты", fn1:"Бюджетные циклы и тендеры. Для нашего ниндзя-стиля слишком медленно.", fn2:"Найм, аудит кода или бухгалтерия. Узкий специалист сделает это лучше.",
+  st_title:"Что мы сделали",
+  t0:"🤖 AI-агенты · финтех", t0t:"Операционку из 25 человек заменили на AI-агентов",
+  t0p:"Финтех-компания вела операционку руками силами 25 человек. Мы перевели работу на AI-агентов, которыми управляют четыре сильных специалиста. Интеграции, на которые раньше уходили недели, теперь занимают день.",
+  t0r:"<span><b>Сотни</b> заявок вместо десятков</span><span>Ответ за <b>минуты</b> вместо дней</span><span>Лиды <b>не теряются</b></span>",
+  t1:"🚀 AI-продукт · travel", t1t:"AI-стартап: от идеи на салфетке до платящих клиентов", t1p:"Придумал, основал и вёл AI-платформу, которая ведёт поддержку клиентов для турагентств, авиакомпаний и консолидаторов. Агенты принимают заявки из любых каналов, проверяют тарифы и правила, делают обмены и возвраты и обновляют бэк-офис. Подключили GDS, NDC и B2B API, CRM и платёжных провайдеров, подписали первого платящего клиента.", t1r:"<span><b>200+</b> заявок в час</span><span>На <b>87%</b> меньше ошибок по тарифам</span><span>От идеи до <b>продакшена</b></span>",
+  t5:"✈️ Travel · Индия и Ближний Восток", t5t:"Онлайн-турагентство вышло в безубыточность", t5p:"Два года сопровождал OTA в Индии и на Ближнем Востоке: пересобрал продажи и юнит-экономику, команду, поставил финансовую и юридическую инфраструктуру.", t5r:"<b>Безубыточность</b> и здоровая юнит-экономика",
+  t2:"🤝 Переговоры", t2t:"Клиент вырос в 5 раз за год", t2p:"После тяжёлых международных переговоров выбил предоплату и хороший бонус. На эти деньги мы пересогласовали условия с ключевыми поставщиками трафика и забрали больше рынка.", t2r:"Клиент вырос в <b>5 раз</b> за один год",
+  t3:"🏆 Продажи", t3t:"Выиграли тендер у лидеров рынка", t3p:"Встретились со всеми, кто влиял на решение у заказчика, посчитали экономику цены и продуктовый план на год. Так и обошли крупных игроков.", t3r:"Тендер на <b>сотни миллионов</b> рублей",
+  t4:"🧪 Исследование", t4t:"Доказали спрос на маленьком бюджете", t4p:"У заказчика тяжёлая бюрократия и нет опыта в теме. Мы провели недорогой тест продукта и показали акционерам реальные данные по спросу и прибыли.", t4r:"Выделили бюджет и одобрили <b>большой проект</b>",
+  orb_name:"Борис", orb:"основатель",
+  tip_boris:"Борис Пирожников", tr_boris:"Основатель и ведущий консультант", tipd_boris:"15+ лет в travel и финтехе: COO, CEO, сооснователь. Работает руками: после презентации не уходит, а делает вместе с тобой.",
+  tip_alex:"Алекс", tr_alex:"CTO и архитектор", tipd_alex:"25 лет в архитектуре ПО и руководстве разработкой. Проектирует масштабируемые платформы, AI-агентов и интеграции.",
+  tip_kate:"Екатерина", tr_kate:"Финансы", tipd_kate:"15 лет в финансах. Финмодели, отчётность, юнит-экономика и цифры для инвесторов.",
+  tip_anastasia:"Анастасия", tr_anastasia:"BizDev и операционка", tipd_anastasia:"20 лет в развитии бизнеса и операционном управлении. Выстраивает партнёрства, продажи и процессы, которые масштабируются.",
+  tip_tatiana:"Татьяна", tr_tatiana:"Продукт, travel tech", tipd_tatiana:"15 лет в продуктах travel tech: ж/д, отели и авиация. От исследования клиентов до запуска.",
+  tip_lyubov:"Любовь", tr_lyubov:"Эксперт по авиации", tipd_lyubov:"20 лет в авиаиндустрии: операционка авиакомпаний, дистрибуция и партнёрства.",
+  tip_kseniya:"Ксения", tr_kseniya:"Поддержка клиентов", tipd_kseniya:"20 лет в клиентской поддержке. Выстраивает команды поддержки, качество сервиса и AI-агентов, которые отвечают 24/7.",
+  tm_eyebrow:"Команда", tm_title:"Борис и люди, которые делают это по 15–25 лет",
+  tm_lead:"Общаешься со мной, а за мной команда сильных экспертов. Под каждый проект подключаю тех, кто нужен. Они работают вместе с твоей командой, внутри твоих процессов.",
+  note_team:"наведи на команду, чтобы познакомиться <svg viewBox=\"0 0 44 30\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 6 C 14 26, 30 26, 40 14\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M32 13 L 41 13 L 39 22\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+  tf1:"сильных экспертов", tf2:"лет общего опыта", tf3:"человек на связи, и это я",
+  ab_eyebrow:"Обо мне", hl0k:"AI-стартап · сооснователь", hl0:"Довёл AI-платформу поддержки для турагентств и авиакомпаний от идеи до живого продукта с платящими клиентами: 200+ заявок в час, на 87% меньше ошибок по тарифам.", hl4k:"OTA · Индия и Ближний Восток", hl4:"Два года сопровождал онлайн-турагентство: вывел в безубыточность и здоровую юнит-экономику, пересобрал команду и поставил финансовую и юридическую инфраструктуру.", hl1k:"Купибилет · COO", hl1:"Партнёрство с Travelport, контракты с авиакомпаниями, банками и IATA. С нуля собрал маркетинг, финансы, юристов и аналитику.", hl2k:"Аэропорт Шереметьево", hl2:"Вместе с коммерческим вице-президентом крупнейшего аэропорта России искали новые источники выручки.", hl3k:"Data Flow · CEO", hl3:"За 12 месяцев перезапустил продукт на новой архитектуре и вырастил команду с 10 до 60 человек без новых инвестиций.", ab_title:"Привет, я Борис <span class=\"hand\">👋</span>",
+  ab_p1:"Я ушёл из найма с позиции COO на пике карьеры, прямо перед ковидом. Была очередь клиентов, которые хотели выходить на новые рынки. Потом пришла пандемия, и всё это исчезло за один день. Пришлось строить всё с нуля и напоминать о себе с самого низа.",
+  ab_p2:"Сейчас почти все клиенты приходят по сарафанному радио. Приходят за экспертизой, а остаются, потому что мы делаем работу вместе с ними. По сути я AI forward deployed engineer для твоего бизнеса: прихожу, нахожу проблему и помогаю решить её на месте.",
+  ct_eyebrow:"Напиши мне", ct_title:"Расскажи, что происходит", ct_lead:"Первый созвон бесплатный. Вместе поймём, могу ли я помочь.", note_ct:"пиши, я не кусаюсь 🙂",
+  fm_name:"Как тебя зовут", fm_contact:"Email или телефон", fm_topic:"С чем нужна помощь?",
+  o0:"AI-агенты для операционки", o1:"AI-чат-боты", o2:"Финтех и платежи", o3:"Travel tech", o4:"Рост и новые рынки", o5:"Пока не знаю",
+  fm_msg:"Пара слов о задаче", fm_send:"Отправить →",
+  fm_note:"Отправляя форму, ты соглашаешься на обработку персональных данных по <a href=\"privacy.html\">политике конфиденциальности</a>.",
+  ok_t:"Получил, спасибо!", ok_p:"Отвечу в течение рабочего дня. Если срочно, напиши в Telegram.", fm_sending:"Отправляю…",
+  snt_t:"Почти готово!", snt_p:"Должна открыться почта с готовым письмом. Если не открылась, напиши на boris@pirozhnikov.info или в Telegram.", snt_copy:"Скопировать email", snt_again:"Новое сообщение",
+  ft_pp:"Политика конфиденциальности", ft_im:"Юридическая информация",
+  uc_eyebrow:"Примеры", uc_title:"Что мы можем для тебя сделать", uc_foot:"Это примеры. Объём, сроки и метрики успеха договариваемся для каждого проекта отдельно."
+};
+const nodes=[...document.querySelectorAll('[data-i18n]')];
+const EN={}; nodes.forEach(n=>{if(!(n.dataset.i18n in EN))EN[n.dataset.i18n]=n.innerHTML});
+function setLang(l){
+  const d=l==='ru'?RU:EN;
+  nodes.forEach(n=>{const v=d[n.dataset.i18n]; if(v!==undefined) n.innerHTML=v;});
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+const urlLang=new URLSearchParams(location.search).get('lang');
+setLang(urlLang||saved||((navigator.language||'').startsWith('ru')?'ru':'en'));
+
+
+
+// in-page links: scroll reliably (also inside embedded previews), highlight target card
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const id=a.getAttribute('href'); const t=id.length>1&&document.querySelector(id); if(!t) return;
+  e.preventDefault();
+  document.getElementById('links').classList.remove('open');
+  const y=t.getBoundingClientRect().top+scrollY-84;
+  scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(t.classList.contains('card')){t.classList.add('in');t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
+  try{history.replaceState(null,'',id)}catch(err){}
+});
+
+// team bubbles: hover/focus on desktop, tap on phones, gentle auto-cycle
+{
+  const orbit=document.getElementById('orbit'), pls=[orbit.querySelector('.core'),...orbit.querySelectorAll('.pl')];
+  let i=0, pausedUntil=0, hovering=false;
+  const show=el=>pls.forEach(p=>p.classList.toggle('on',p===el));
+  pls.forEach(p=>p.addEventListener('click',()=>{const was=p.classList.contains('on');show(was?null:p);pausedUntil=Date.now()+8000}));
+  orbit.addEventListener('mouseenter',()=>{hovering=true;show(null)});
+  orbit.addEventListener('mouseleave',()=>{hovering=false});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    setInterval(()=>{if(hovering||Date.now()<pausedUntil)return;const r=orbit.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;show(pls[i++%pls.length])},2600);
+  }
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>10));
+document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+
+const UC={
+agents:{name:{en:"🧠 AI agents",ru:"🧠 AI-агенты"},topic:0,items:[
+ {tag:{en:"Support",ru:"Поддержка"},t:{en:"AI support agent for bookings",ru:"AI-агент поддержки для бронирований"},d:{en:"Handles changes, refunds and fare-rule questions across email, WhatsApp and web chat, and escalates exceptions to a human.",ru:"Ведёт обмены, возвраты и вопросы по тарифам в почте, WhatsApp и чате на сайте, а исключения передаёт человеку."},b:{en:["Reads requests in any channel","Checks rules and processes changes","Hands off edge cases with full context"],ru:["Читает запросы в любом канале","Проверяет правила и проводит изменения","Передаёт сложные случаи с полным контекстом"]}},
+ {tag:{en:"Finance ops",ru:"Финансы"},t:{en:"Payment reconciliation agent",ru:"Агент сверки платежей"},d:{en:"Matches PSP payouts, bank statements and invoices every day and flags discrepancies before month-end.",ru:"Каждый день сверяет выплаты PSP, банковские выписки и счета и отмечает расхождения до закрытия месяца."},b:{en:["Daily automatic matching","Discrepancy and missing-document flags","Audit trail for the finance team"],ru:["Ежедневная автоматическая сверка","Отметки о расхождениях и недостающих документах","История действий для финансовой команды"]}},
+ {tag:{en:"BizDev",ru:"BizDev"},t:{en:"Lead research & outreach agent",ru:"Агент поиска лидов и рассылок"},d:{en:"Researches target companies, drafts personalised outreach, follows up and logs everything in your CRM.",ru:"Изучает целевые компании, пишет персональные письма, делает follow-up и записывает всё в CRM."},b:{en:["Enriched lead lists","Personalised first messages","CRM always up to date"],ru:["Обогащённые списки лидов","Персональные первые письма","CRM всегда в актуальном виде"]}},
+ {tag:{en:"Back office",ru:"Бэк-офис"},t:{en:"Document & KYC processing agent",ru:"Агент обработки документов и KYC"},d:{en:"Turns invoices, contracts and ID documents into structured data for your systems and checks them for onboarding.",ru:"Превращает счета, договоры и документы клиентов в структурированные данные и проверяет их при онбординге."},b:{en:["Extraction and validation","KYC document checks","Export to ERP / CRM"],ru:["Извлечение и проверка данных","Проверка документов KYC","Выгрузка в ERP / CRM"]}}]},
+chatbots:{name:{en:"🤖 AI chatbots",ru:"🤖 AI-чат-боты"},topic:1,items:[
+ {tag:{en:"Website",ru:"Сайт"},t:{en:"Sales & FAQ chatbot",ru:"Чат-бот для продаж и FAQ"},d:{en:"Answers product questions 24/7 from your knowledge base, qualifies leads and books calls.",ru:"Отвечает на вопросы о продукте 24/7 по вашей базе знаний, квалифицирует лидов и записывает на звонок."},b:{en:["Answers with sources","Lead qualification","Calendar booking"],ru:["Ответы со ссылкой на источник","Квалификация лидов","Запись в календарь"]}},
+ {tag:{en:"Messengers",ru:"Мессенджеры"},t:{en:"WhatsApp & Telegram assistant",ru:"Ассистент в WhatsApp и Telegram"},d:{en:"Order status, booking changes and payment links right inside the messengers your customers already use.",ru:"Статус заказа, изменения брони и ссылки на оплату прямо в мессенджерах, которыми уже пользуются твои клиенты."},b:{en:["Order and booking status","Payment links","Human handoff"],ru:["Статус заказа и брони","Ссылки на оплату","Передача человеку"]}},
+ {tag:{en:"Internal",ru:"Для команды"},t:{en:"Team knowledge assistant",ru:"Ассистент по знаниям компании"},d:{en:"Employees ask about policies, procedures and contracts and get validated answers in seconds.",ru:"Сотрудники спрашивают о правилах, процессах и договорах и за секунды получают проверенные ответы."},b:{en:["Connected to docs and wiki","Cites the source","Faster onboarding of new hires"],ru:["Подключён к документам и wiki","Указывает источник","Быстрее вводит новичков в курс дела"]}},
+ {tag:{en:"Voice",ru:"Голос"},t:{en:"Phone AI assistant",ru:"Голосовой AI-ассистент"},d:{en:"A natural-sounding voice assistant for inbound calls, bookings and reminders.",ru:"Голосовой ассистент с естественной речью для входящих звонков, бронирований и напоминаний."},b:{en:["Inbound and outbound calls","CRM and calendar integration","Call summaries"],ru:["Входящие и исходящие звонки","Интеграция с CRM и календарём","Краткие итоги звонков"]}}]},
+fintech:{name:{en:"💳 Fintech & payments",ru:"💳 Финтех и платежи"},topic:2,items:[
+ {tag:{en:"Payments",ru:"Платежи"},t:{en:"PSP & payment flow optimization",ru:"Оптимизация PSP и платёжных потоков"},d:{en:"Review payment routing, fees and approval rates, then choose and integrate the right PSPs.",ru:"Разбираем маршрутизацию платежей, комиссии и процент одобрений, затем выбираем и подключаем нужных PSP."},b:{en:["Fee and approval-rate audit","Multi-PSP routing","Integration plan"],ru:["Аудит комиссий и одобрений","Маршрутизация между несколькими PSP","План интеграции"]}},
+ {tag:{en:"Compliance",ru:"Комплаенс"},t:{en:"Compliance-ready operations",ru:"Операционка, готовая к комплаенсу"},d:{en:"Processes and controls for PCI DSS, KYC/AML and regulator requirements, with AI where it is safe.",ru:"Процессы и контроли под PCI DSS, KYC/AML и требования регулятора, с AI там, где это безопасно."},b:{en:["Gap analysis","Process and policy setup","AI-assisted KYC"],ru:["Анализ пробелов","Настройка процессов и политик","KYC с помощью AI"]}},
+ {tag:{en:"Finance",ru:"Финансы"},t:{en:"Unit economics & investor model",ru:"Юнит-экономика и модель для инвесторов"},d:{en:"A financial model that founders and investors both trust, built on real metrics.",ru:"Финансовая модель на реальных метриках, которой доверяют и основатели, и инвесторы."},b:{en:["Unit economics by product","Cash-flow forecast","Investor-ready numbers"],ru:["Юнит-экономика по продуктам","Прогноз cash flow","Цифры, готовые для инвесторов"]}}]},
+travel:{name:{en:"✈️ Travel tech",ru:"✈️ Travel tech"},topic:3,items:[
+ {tag:{en:"OTA ops",ru:"Операционка OTA"},t:{en:"Agency & OTA operations audit",ru:"Аудит операционки агентства и OTA"},d:{en:"Find where margin leaks across sales, support and ticketing, and fix it fast.",ru:"Находим, где утекает маржа в продажах, поддержке и выписке билетов, и быстро это исправляем."},b:{en:["Process and cost map","Quick wins in 30 days","Automation roadmap"],ru:["Карта процессов и затрат","Быстрые победы за 30 дней","План автоматизации"]}},
+ {tag:{en:"Distribution",ru:"Дистрибуция"},t:{en:"GDS / NDC distribution strategy",ru:"Стратегия дистрибуции GDS / NDC"},d:{en:"The right mix of GDS, NDC and direct connections, plus better commercial terms with suppliers.",ru:"Правильный набор GDS, NDC и прямых подключений и лучшие коммерческие условия с поставщиками."},b:{en:["Supplier and content review","Commercial negotiations","Integration roadmap"],ru:["Обзор поставщиков и контента","Коммерческие переговоры","План интеграций"]}},
+ {tag:{en:"Airlines & airports",ru:"Авиакомпании и аэропорты"},t:{en:"New revenue with airline & airport partners",ru:"Новая выручка с авиакомпаниями и аэропортами"},d:{en:"Partnership and ancillary revenue opportunities, built on experience such as work with Sheremetyevo Airport.",ru:"Возможности партнёрской и дополнительной выручки на основе опыта, например работы с аэропортом Шереметьево."},b:{en:["Partner opportunity map","Business case","Launch and monitoring"],ru:["Карта партнёрских возможностей","Бизнес-кейс","Запуск и мониторинг"]}}]},
+growth:{name:{en:"📈 Startup growth",ru:"📈 Рост стартапов"},topic:4,items:[
+ {tag:{en:"Early stage",ru:"Ранняя стадия"},t:{en:"Market validation sprint",ru:"Спринт проверки рынка"},d:{en:"Test whether the idea has a market on a minimal budget, before you build.",ru:"Проверяем, есть ли у идеи рынок, на минимальном бюджете, ещё до разработки."},b:{en:["Hypotheses and test design","Low-cost experiments","Go / no-go based on data"],ru:["Гипотезы и дизайн теста","Недорогие эксперименты","Решение «да / нет» на данных"]}},
+ {tag:{en:"Scale-up",ru:"Масштабирование"},t:{en:"From chaos to system",ru:"От хаоса к системе"},d:{en:"Roles, processes and KPIs for a team that has outgrown startup mode.",ru:"Роли, процессы и KPI для команды, которая переросла режим стартапа."},b:{en:["Org and process design","KPI dashboard","Weekly management rhythm"],ru:["Структура и процессы","Дашборд KPI","Еженедельный ритм управления"]}},
+ {tag:{en:"Leadership",ru:"Управление"},t:{en:"Fractional COO",ru:"COO на частичной занятости"},d:{en:"Hands-on operating leadership for 3–6 months while you grow.",ru:"Операционное управление с полным погружением на 3–6 месяцев, пока ты растёшь."},b:{en:["Hiring and team setup","Operations and P&L","Handover to a full-time lead"],ru:["Найм и настройка команды","Операционка и P&L","Передача дел штатному руководителю"]}}]}
+};
+{
+  const m=document.getElementById('ucm'), tabs=document.getElementById('ucTabs'), grid=document.getElementById('ucGrid');
+  const L=()=>document.documentElement.lang==='ru'?'ru':'en';
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let cur='agents', lastFocus=null;
+  function render(){
+    const l=L();
+    tabs.innerHTML=Object.entries(UC).map(([k,v])=>`<button type="button" data-k="${k}" class="${k===cur?'on':''}">${esc(v.name[l])}</button>`).join('');
+    const go=l==='ru'?'Обсудить →':'Discuss this →';
+    grid.innerHTML=UC[cur].items.map((u,i)=>`<div class="uc"><span class="tg">${esc(u.tag[l])}</span><h3>${esc(u.t[l])}</h3><p>${esc(u.d[l])}</p><ul>${u.b[l].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" class="btn btn-primary btn-sm go" data-i="${i}">${go}</button></div>`).join('');
+  }
+  window.openUC=k=>{cur=UC[k]?k:'agents';render();lastFocus=document.activeElement;m.classList.add('open');document.body.classList.add('lock');m.querySelector('.sheet').scrollTop=0;m.querySelector('.x').focus({preventScroll:true})};
+  function closeUC(){m.classList.remove('open');document.body.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;render()});
+  m.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeUC()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))closeUC()});
+  grid.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;const u=UC[cur].items[+b.dataset.i];
+    closeUC();document.getElementById('ft').selectedIndex=UC[cur].topic;
+    document.getElementById('fm').value=(L()==='ru'?'Интересует: ':"I'm interested in: ")+u.t[L()];
+    document.getElementById('form').classList.remove('done');
+    const c=document.getElementById('contact');scrollTo({top:c.getBoundingClientRect().top+scrollY-84,behavior:'smooth'});setTimeout(()=>document.getElementById('fn').focus({preventScroll:true}),800)});
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-uc]'); if(!t||t.closest('#ucm')) return;
+    if(t.classList.contains('svc')&&e.target.closest('a,button:not(.uc-btn)'))return;
+    e.preventDefault();e.stopPropagation();document.getElementById('links').classList.remove('open');openUC(t.dataset.uc);
+  },true);
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{if(m.classList.contains('open'))render()}));
+}
+{
+  // share = typical portion of that process AI agents can take over; agent = which use-case tab it maps to
+  const P=[
+    {k:'support',en:'Customer support & tickets',ru:'Поддержка клиентов и тикеты',share:.45,uc:'agents',a:{en:'AI support agent',ru:'AI-агент поддержки'}},
+    {k:'changes',en:'Booking / order changes & refunds',ru:'Изменения заказов и возвраты',share:.40,uc:'agents',a:{en:'Changes & refunds agent',ru:'Агент обменов и возвратов'}},
+    {k:'docs',en:'Documents, invoices & KYC',ru:'Документы, счета и KYC',share:.55,uc:'agents',a:{en:'Document & KYC agent',ru:'Агент документов и KYC'}},
+    {k:'recon',en:'Payment reconciliation & reports',ru:'Сверка платежей и отчёты',share:.50,uc:'fintech',a:{en:'Reconciliation & reporting agent',ru:'Агент сверки и отчётности'}},
+    {k:'leads',en:'Lead research & follow-ups',ru:'Поиск лидов и follow-up',share:.35,uc:'agents',a:{en:'BizDev & outreach agent',ru:'Агент BizDev и рассылок'}},
+    {k:'faq',en:'Answering the same questions',ru:'Ответы на одни и те же вопросы',share:.60,uc:'chatbots',a:{en:'Website & messenger chatbot',ru:'Чат-бот для сайта и мессенджеров'}},
+    {k:'internal',en:'Internal requests & knowledge',ru:'Внутренние запросы и знания',share:.30,uc:'chatbots',a:{en:'Team knowledge assistant',ru:'Ассистент по знаниям компании'}}
+  ];
+  const IND={travel:['support','changes','faq'],fintech:['docs','recon','support'],ecom:['support','changes','faq'],b2b:['leads','internal','docs']};
+  const $=id=>document.getElementById(id), L=()=>document.documentElement.lang==='ru'?'ru':'en';
+  const sp=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
+  const cp=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'k':sp(n);
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let ind='travel', sel=new Set(IND.travel);
+  function chips(){ $('cProc').innerHTML=P.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="${sel.has(p.k)}">${esc(p[L()])}</button>`).join('') }
+  function calc(){
+    const ru=L()==='ru', e=+$('ce').value, sal=+$('cs').value, picked=P.filter(p=>sel.has(p.k));
+    $('ceo').textContent=e; $('cso').textContent=sp(sal);
+    // each manual process takes ~14% of the team's time (max 75%); AI takes its typical share of it
+    const timeShare=Math.min(.75,.14*picked.length);
+    const avg=picked.length?picked.reduce((a,p)=>a+p.share,0)/picked.length:0;
+    const pct=timeShare*avg, hrs=e*160*pct, val=hrs*(sal/160);
+    $('chm').textContent=sp(hrs); $('cmo').textContent='€'+cp(val); $('cyr').textContent='€'+cp(val*12); $('cfte').textContent=(e*pct).toFixed(1);
+    $('cpct').textContent=Math.round(pct*100)+'%'; $('cbar').style.width=Math.min(100,pct*100/0.5)+'%';
+    const top=[...picked].sort((a,b)=>b.share-a.share).slice(0,3);
+    $('cRecs').innerHTML=top.length?top.map(p=>`<li><a href="#svc-${p.uc}" data-uc="${p.uc}"><b>${esc(p.a[L()])}</b></a><span>: ${ru?'до':'up to'} ${Math.round(p.share*100)}% ${ru?'работы':'of the work'}</span></li>`).join(''):`<li class="empty">${ru?'Отметь процессы слева, и здесь появятся рекомендации.':'Select the processes on the left to see recommendations.'}</li>`;
+  }
+  $('cInd').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ind=b.dataset.v;
+    $('cInd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sel=new Set(IND[ind]);chips();calc()});
+  $('cProc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));calc()});
+  ['ce','cs'].forEach(id=>$(id).addEventListener('input',calc));
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{chips();calc()}));
+  chips(); calc();
+  $('calcGo').addEventListener('click',()=>{const ru=L()==='ru', names=P.filter(p=>sel.has(p.k)).map(p=>p[L()]).join(', ');
+    const indName=$('cInd').querySelector('.on').textContent.replace(/^\S+\s/,'');
+    $('fm').value=(ru?'AI-аудит. Отрасль: ':'AI audit. Industry: ')+indName+(ru?'. Команда: ':'. Team: ')+$('ce').value+(ru?' чел. Вручную: ':' people. Manual work: ')+(names||'—')+(ru?'. Оценка: ':'. Estimate: ')+$('chm').textContent+(ru?' ч/мес':' h/month')+' ≈ '+$('cmo').textContent+(ru?'/мес':'/month');
+    $('ft').selectedIndex=0; document.getElementById('form').classList.remove('done')});
+}
+
+// living sparkles
+document.querySelectorAll('[data-sparkles]').forEach(host=>{
+  const layer=document.createElement('div'); layer.className='spk-layer'; layer.setAttribute('aria-hidden','true');
+  const n=+host.dataset.sparkles;
+  for(let i=0;i<n;i++){const e=document.createElement('span');e.className='spk'+(Math.random()<.35?' m':'');e.textContent=Math.random()<.7?'✦':'•';
+    e.style.left=(Math.random()*100)+'%';e.style.top=(Math.random()*100)+'%';
+    e.style.setProperty('--sz',(8+Math.random()*12)+'px');e.style.setProperty('--d',(4+Math.random()*5)+'s');e.style.setProperty('--dl',(-Math.random()*8)+'s');
+    e.style.setProperty('--dx',(Math.random()*30-15)+'px');e.style.setProperty('--dy',(-10-Math.random()*30)+'px');layer.appendChild(e);}
+  host.prepend(layer);
+});
+// count-up stats
+const stats=document.querySelector('.stat-row');
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+  stats.querySelectorAll('.stat b').forEach(b=>{const t=b.textContent,m=t.match(/(\d+)(?!.*\d)/);if(!m)return;const end=+m[1],pre=t.slice(0,m.index),post=t.slice(m.index+m[1].length);const t0=performance.now();
+    const step=now=>{const k=Math.min(1,(now-t0)/1200),v=Math.round(end*(1-Math.pow(1-k,3)));b.textContent=pre+v+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+},{threshold:.4}).observe(stats);
+// back to top
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+{
+  const T=[
+   {i:'↩️',en:'Refund request',ru:'Запрос на возврат',st:'done'},{i:'✈️',en:'Flight change, Friday',ru:'Перенос рейса на пятницу',st:'done'},
+   {i:'🧾',en:'Invoice from supplier',ru:'Счёт от поставщика',st:'done'},{i:'🪪',en:'KYC documents check',ru:'Проверка документов KYC',st:'done'},
+   {i:'💳',en:'Payment mismatch',ru:'Расхождение в платеже',st:'hum'},{i:'📩',en:'New lead from website',ru:'Новый лид с сайта',st:'done'},
+   {i:'🔁',en:'Bank statement match',ru:'Сверка выписки',st:'done'},{i:'❓',en:'Fare rules question',ru:'Вопрос по тарифу',st:'done'},
+   {i:'📊',en:'Weekly report',ru:'Еженедельный отчёт',st:'done'},{i:'🤝',en:'Follow-up to partner',ru:'Follow-up партнёру',st:'done'}];
+  const feed=document.getElementById('cnFeed'), done=document.getElementById('cnDone');
+  const ru=()=>document.documentElement.lang==='ru';
+  let k=0, n=1284, timer=null;
+  const label=(st,sec)=>st==='hum'?(ru()?'→ человеку':'→ to a person'):st==='wip'?(ru()?'в работе…':'working…'):(ru()?'готово за ':'done in ')+sec+(ru()?' с':'s');
+  function row(t,st){const sec=12+Math.floor(Math.random()*70), id=4800+Math.floor(Math.random()*900);
+    const li=document.createElement('li');li.innerHTML=`<span class="ti">${t.i}</span><span class="tt"><b></b><span>#${id} · ${ru()?'агент':'agent'}</span></span><span class="st ${st}"></span>`;
+    li.querySelector('b').textContent=t[ru()?'ru':'en'];li.querySelector('.st').textContent=label(st,sec);li.dataset.k=T.indexOf(t);li.dataset.sec=sec;li.dataset.st=st;return li}
+  function tick(){const t=T[k++%T.length];const li=row(t,'wip');feed.prepend(li);
+    setTimeout(()=>{li.dataset.st=t.st;const s=li.querySelector('.st');s.className='st '+t.st;s.textContent=label(t.st,li.dataset.sec);if(t.st==='done'){n++;done.textContent=n.toLocaleString('en-US').replace(/,/g,'\u00a0')}},900);
+    while(feed.children.length>6)feed.lastElementChild.remove()}
+  for(let i=0;i<5;i++){const t=T[(T.length-1-i)];feed.appendChild(row(t,t.st))} k=0;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!timer&&!reduce)timer=setInterval(tick,1700);if(!on&&timer){clearInterval(timer);timer=null}},{threshold:.2}).observe(feed);
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{[...feed.children].forEach(li=>{const t=T[+li.dataset.k];if(!t)return;li.querySelector('b').textContent=t[ru()?'ru':'en'];li.querySelector('.tt span').textContent=li.querySelector('.tt span').textContent.replace(/agent|агент/,ru()?'агент':'agent');li.querySelector('.st').textContent=label(li.dataset.st,li.dataset.sec)})}));
+}
+
+// ===== SITE SETTINGS: paste your keys here =====
+// Contact form: get a free access key at https://web3forms.com (enter boris@pirozhnikov.info, the key arrives by email).
+const WEB3FORMS_KEY = '20548d66-4c87-44be-99d9-5c2d3b88986a';
+// Visitor stats: create a free Umami Cloud account at https://cloud.umami.is, add the site, copy its "Website ID".
+const UMAMI_WEBSITE_ID = 'a767ba40-2d68-4a8a-a8d0-b6018616034a';
+// ================================================
+
+if(UMAMI_WEBSITE_ID){const sc=document.createElement('script');sc.defer=true;sc.src='https://cloud.umami.is/script.js';sc.dataset.websiteId=UMAMI_WEBSITE_ID;sc.dataset.domains='pirozhnikov.info,www.pirozhnikov.info';document.head.appendChild(sc)}
+const isRu=()=>document.documentElement.lang==='ru';
+const track=(n,d)=>{try{window.umami&&umami.track(n,d)}catch(e){}};
+
+const form=document.getElementById('form');
+const sendBtn=form.querySelector('button[type=submit]');
+const v=id=>document.getElementById(id).value.trim();
+const openMail=()=>{
+  const body=`Name: ${v('fn')}\nContact: ${v('fc')}\nTopic: ${v('ft')}\n\n${v('fm')}`;
+  form.classList.add('done');
+  try{location.href=`mailto:boris@pirozhnikov.info?subject=${encodeURIComponent('Piro Consulting — '+v('ft'))}&body=${encodeURIComponent(body)}`}catch(err){}
+};
+form.onsubmit=async e=>{
+  e.preventDefault();
+  if(form.botcheck.checked)return;
+  track('contact-form',{topic:v('ft')});
+  if(!WEB3FORMS_KEY){openMail();return}
+  const label=sendBtn.innerHTML; sendBtn.disabled=true; sendBtn.textContent=isRu()?RU.fm_sending:'Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Piro Consulting — '+v('ft'),from_name:'pirozhnikov.info',
+        name:v('fn'),contact:v('fc'),email:/@/.test(v('fc'))?v('fc'):undefined,topic:v('ft'),message:v('fm'),language:isRu()?'ru':'en'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false)throw new Error(j.message||r.status);
+    form.classList.add('done','ok');
+  }catch(err){openMail()}
+  finally{sendBtn.disabled=false;sendBtn.innerHTML=label}
+};
+document.getElementById('again').onclick=()=>{form.reset();form.classList.remove('done','ok')};
+document.getElementById('copyMail').onclick=async ev=>{const b=ev.currentTarget,txt=b.textContent;
+  try{await navigator.clipboard.writeText('boris@pirozhnikov.info');b.textContent='✓'}catch(err){b.textContent='boris@pirozhnikov.info'}
+  setTimeout(()=>b.textContent=txt,2200)};
+</script>
+</body>
+</html>
